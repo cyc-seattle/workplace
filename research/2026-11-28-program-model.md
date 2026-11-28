@@ -164,3 +164,89 @@ Dropped, not moved:
 6. **Performance Clinics becomes a group under Junior Race Teams.** Summer Sailfest gets a catalog program under Community Boating, or becomes a fixed page.
 
 Also decided: `website_programs` goes away, its page fields move onto catalog programs and groups, and a page is opt-in. Program categories stay website-only, the cards on the home page.
+
+## Design
+
+Answers to what the decisions above leave open, each agreed with the maintainer. Point 2 was revised on 2026-11-28: program categories became top-level program groups.
+
+### 1. A race team is a subtype of a program group
+
+- `program_groups` has a required `kind`: Group (`group`) or Race team (`race_team`). Its choices are fixed in the schema, like `products.kind`.
+- `race_teams` is its subtype collection, per AGENTS.md: its own `id`, and `program_group_id`, a unique, required M2O whose picker filters on `kind` = `race_team`, restricting delete. It holds the team-only fields: the Google Group, and the Crew terms that link to it.
+- `program_groups` reads it back through a one-row O2M alias, `race_teams`. In the Data Studio the alias is hidden unless `kind` is `race_team` (a field condition, like `products.program_area_id`), so a Group shows no team fields.
+- Crew terms (coaches, Parent Coordinators) link to the race team. The Team role and roster rules key off the subtype: a registration counts when its offering's program's group has a `race_teams` row.
+- `test/subtypes.test.ts` lists the new subtype.
+
+### 2. Categories are the top of one tree of program groups
+
+- Program groups form a tree: `program_groups.parent_id`, one parent each. Categories become top-level groups, and `website_categories`, its link tables and `website_program_groups` go.
+  - Summer Camps > Guppies (a group of one, keeping its heading), Youth Sailing, Teen Sailing > their programs
+  - Junior Race Teams > Opti Race Team, Doublehanded Race Team > J, K and L Pod, 420 Race Team, ILCA Race Team, Performance Clinics
+  - Adult Sailing Classes > Adult Learn to Sail
+  - Community Boating and Adventure Sailing, with no programs yet
+- A program is in one group at most, at any level (`programs.program_group_id`). A group or program is on one page.
+- A home page card is a top-level group with a page, not archived, with at least one program somewhere below it. So Community Boating and Adventure Sailing show only once they have programs. Cards sort by `sort`. No flag marks a card.
+- A race team's parent team is its group's parent, when that's a race team. Sail Team's top-level teams are race teams whose parent isn't one.
+- Directus can't stop a cycle. The site's build and Sail Team refuse one.
+- The tree is what families see. Program areas are how programs are planned and booked, and the two needn't match. The notes say so.
+- Google Group nesting follows `google_groups.parent_id` from Workspace. The sync never reads the tree.
+
+### 3. Fields
+
+**`program_groups`** (`core.yaml`, Catalog folder):
+
+- `id`
+- `name`, required: Summer Camps, Youth Sailing, Opti Race Team
+- `kind`, required: Group (`group`) or Race team (`race_team`), validated like `products.kind`
+- `parent_id`: M2O `program_groups`, nullable, restricting delete. Empty for a top-level group.
+- `children`: O2M alias
+- `race_teams`: one-row O2M alias, hidden unless `kind` is `race_team`
+- `programs`: O2M alias of `programs.program_group_id`
+- `sort`
+- `archived_at`: soft delete
+
+**`race_teams`** (`core.yaml`):
+
+- `id`
+- `program_group_id`: unique, required M2O, its picker filtered to `kind` = `race_team`, restricting delete
+- `google_group_id`, declared in `gsuite.yaml`, set null on delete. It moves off `programs`.
+- `crew_terms`: O2M alias of `crew_terms.race_team_id`, declared in `crew.yaml`, restricting delete, which replaces `crew_terms.program_id`
+
+**`programs`** gains `program_group_id`, and loses `team` and `google_group_id`.
+
+**Page fields**, the same on `programs` and `program_groups`, declared in `website.yaml` as extension fields in a collapsed Website field group:
+
+- `website_slug`: nullable, unique in its collection. The page exists only when it's set.
+- `website_summary`: the card's text
+- `website_card_image`, `website_banner`: files
+- `website_body`: Markdown, above the list of programs
+- `website_bottom`: Markdown, below it
+- `website_testimonial`
+- `website_gallery`: sorted files M2M
+- `website_faq_topics`: sorted M2M to `website_faq_topics`
+- `website_crew_section_id`: M2O `website_crew_sections`
+
+The page's title is the row's name. Dropped: `website_programs`' `status`, `subtitle`, `card_link`, `card_button_label`, `registration_url` and `registration_label`, and `website_categories.status`: the Register button comes from what's on sale. The migration renames Guppies Sailing to Guppies, ILCA Clinics to ILCA Performance Clinics, and Opti Clinics to Opti Performance Clinics.
+
+Website Build reads `program_groups`, `race_teams.program_group_id` and the page fields, but not the Google Group. `website-publish` watches both.
+
+### 4. URLs
+
+- Top-level and other groups are at the root, `/<slug>`: `summer-camps`, `race-teams`, `adult-sailing`, `opti-race-team`, `doublehanded-race-team`, `ilca-race-team`, `420-race-team`, `performance-clinics`. A group has a page only if one is turned on.
+- Programs stay at `/program/<slug>`.
+- Fixed pages share the root (`[page].astro`). Directus checks group slugs among themselves; the site's build fails when a group and a fixed page collide.
+- csc-website's `firebase.json` has a hand-written list of 301s, each straight to its new page, with no chains.
+
+### 5. gsuite-sync moves with the race teams
+
+- gsuite-sync re-keys from program to race team in the same PR as the `race_teams` migration, so the Team role, the roster and the Google Group move together.
+- It keeps reading Clubspot. A team's members are the confirmed entries in classes whose program is in the team's group, their guardians, and the holders of crew terms on the team. A parent team gets only its own; its children's Google Groups reach it by nesting.
+- Switching gsuite-sync to catalog offerings and registrations is a follow-up.
+
+### 6. Summer Sailfest is a fixed page
+
+It's a `website_pages` row at `/summer-sailfest`. Community Boating stays hidden until it has programs.
+
+### 7. PR 2 switches the website's data at once
+
+The pages migration copies `website_programs` and `website_categories` onto programs and groups, and drops the website-only collections in the same step. Today's site then fails to build, so the live static site, with its old addresses, stays up until csc-website's PR publishes the new one with its redirects.
