@@ -7,40 +7,47 @@ tags: [research, planning, catalog, sessions, seasons]
 For [cyc-seattle/platform#430](https://github.com/cyc-seattle/platform/issues/430), after the maintainer found on
 2026-11-30 that the planning calendar shows J Pod's 2026 offerings as "Mar 1" and "Sep 1" instead of "Spring" and
 "Fall". The maintainer: "we somehow lost a concept when we removed the names from offerings. It's a grouping of
-offerings by 'season': Spring, Summer, Fall... which is how we think about things, more so than by session." And on
-`plan_terms`: "Now I'm second-guessing the need for plan_terms at all."
+offerings by 'season': Spring, Summer, Fall... which is how we think about things, more so than by session."
 
 Read on 2026-11-30: platform `main` at `84cc17ca`
 ([cyc-seattle/platform#454](https://github.com/cyc-seattle/platform/pull/454)), its `docs/planning-schema.md`,
-`schemas/core.yaml`, `schemas/planning.yaml` and `src/planning/terms.ts`; sail-team `main` at `40e66072`
-(`src/model/reports.ts`); [2026-11-29-catalog-sessions.md](2026-11-29-catalog-sessions.md) and
-[2026-11-30-plan-vs-catalog.md](2026-11-30-plan-vs-catalog.md); and prod's terms, planned sessions, catalog sessions
-and Clubspot camps, read through Directus. Nothing was written to prod.
+`schemas/core.yaml`, `schemas/planning.yaml`, `src/planning/` and `stacks/backend/` (`frozen-plans.cjs`,
+`catalog-rules.cjs`); sail-team `main` at `40e66072`; csc-website `main` (`src/lib/model.ts`);
+[2026-11-29-catalog-sessions.md](2026-11-29-catalog-sessions.md) and
+[2026-11-30-plan-vs-catalog.md](2026-11-30-plan-vs-catalog.md); and prod's terms, planned sessions, catalog sessions,
+program groups and Clubspot camps, read through Directus. Nothing was written to prod.
+
+**Status:** revised three times on 2026-11-30 as the maintainer answered. The shape now is
+[(d) seasons](#3-d-seasons): a season is what a Clubspot camp was, planned first, made in the catalog by Sync from
+plan, and linked to a Clubspot camp after. Decided so far:
+
+- It's called a **season**, not a camp ("Adults don't do summer camps"). The synced table stays `clubspot_camps`.
+- Terms go. The maintainer: "'term' or 'season' was just an artifact of" how each Clubspot camp was set up.
+- The catalog has its own seasons, made by Sync from plan, because Sync from plan runs before the Clubspot camp
+  exists. The order is: update the plan → Sync from plan → Sync to Clubspot
+  ([cyc-seattle/platform#453](https://github.com/cyc-seattle/platform/issues/453)), which makes the camp.
+- A catalog session points at its catalog season, and the Clubspot camp link moves from the session to the season.
+- A season's name is short, "Spring", and longer names are put together from it and the program's.
+- Every planned session in a Program Plan is in a season.
 
 ## The answer in short
 
-- **Three levels.** A **season** is how staff think about the year: Spring, Summer, Fall, Winter. A **session** is a
-  dated slot a camp sells, such as Week 8 or Fall Doublehanded's season. An **option** is what a family picks inside
-  it, such as K Pod's "Tuesdays & Wednesdays" or "Weekends only".
-- **Model B made session and option one level**, one to one with Clubspot's sessions, and that's working. Nothing
-  here argues for splitting them again.
-- **The season is the level that's homeless.** In the plan it's `plan_terms`, one copy per Financial Plan, with dates
-  that overlap and differ between plans. In the catalog it's nowhere: the camp's name ("2026 Fall Doublehanded Race
-  Team") hints at it, but the Adult Learn to Sail camp runs Spring, Summer and Fall. Offerings' own names used to carry
-  it ("J Pod Spring"), and [cyc-seattle/platform#450](https://github.com/cyc-seattle/platform/pull/450) dropped them.
-- **The maintainer's answer, 2026-11-30:** "You say that 'term' isn't a camp - but that's exactly how we used it
-  before with Clubspot. Adult LTS isn't split into seasons in Clubspot, because and only because, that's how we setup
-  the Clubspot camp for it... It's 'term' or 'season' was just an artifact of that. So maybe I never needed term or
-  season at all?" That's model (d), added below.
-- **Within each program area, 2026's terms are its camps,** apart from Learn to Sail, a few sessions on the edge of a
-  camp, and Singlehanded's Summer, which is two camps ([section 2](#2-what-terms-feed-and-how-they-line-up-with-camps)).
-  Nothing adds up a term across program areas. Terms feed one thing a camp can't: the Performance Director's Fall
-  bonus counts Boat charters, which isn't in any camp.
-- **Recommendation: model (d), the camp is the grouping.** No terms and no seasons. A plan gets planned camps, which
-  Sync from plan links to Clubspot camps, and a bonus names its own first and last day. Labels become "J Pod · Spring"
-  (from the planned camp's short label), "K Pod · Fall · Tuesdays & Wednesdays", "Guppies · Week 3". Model (b), one
-  shared list of seasons, was the recommendation before the maintainer's answer, and stays the choice if staff want
-  Spring, Summer and Fall across program areas.
+- **Three levels.** A **season** groups what's sold together for part of the year, such as Doublehanded's Spring. A
+  **session** is a dated slot in it, such as Week 8 or "Weekends only". Model B's session already holds options, one
+  to one with Clubspot's sessions, and stays.
+- **Today the season has no home.** The plan has `plan_terms`, which within each program area are the area's Clubspot
+  camps, apart from Learn to Sail ([section 2](#2-what-terms-feed-and-how-they-line-up-with-camps)). The catalog has
+  only the Clubspot camp, and offerings' own names, which carried "Spring", went in
+  [cyc-seattle/platform#450](https://github.com/cyc-seattle/platform/pull/450).
+- **(d) seasons:** a planned season in the plan, a catalog season made from it by Sync from plan, and a Clubspot camp
+  linked to the catalog season later. `sessions.clubspot_camp_id` becomes `sessions.season_id`, and the camp link is
+  `seasons.clubspot_camp_id`.
+- **Labels** are put together from the program, the season and, where needed, the session: "J Pod · Spring", "K Pod ·
+  Fall · Tuesdays & Wednesdays", "Guppies Sailing · Week 3". A camp's full name can't be put together the same way in
+  most cases, since a season usually holds programs from more than one group ([section 3](#names)).
+- **Still open:** where planned seasons live (recommended: each Program Plan), how a bonus names its part of the
+  year (recommended: its own first and last day, so the Fall bonus keeps Boat charters), and five smaller questions
+  ([section 5](#5-decisions-still-open)).
 
 ## Why the calendar says "Mar 1"
 
@@ -127,227 +134,231 @@ area and no camp. Boat charters' "September" is in Fall, so it counts in the Fal
 
 No 2026 camp has programs from two program areas.
 
-## 3. Four models
+## 3. (d) seasons
 
-### (a) Keep model B and `plan_terms`; the label reads the term
+A season is what a Clubspot camp has been: the programs sold together for part of a year, such as Doublehanded's
+Spring or the summer camps' Summer. It's planned first, becomes an actual when the plan is synced, and gets its
+Clubspot camp last.
 
-Nothing in the schema changes. The season stays a plan term.
+```text
+planned season (plan_seasons) → catalog season (seasons) → Clubspot camp (clubspot_camps)
+      ↑ plan_season_id                ↑ season_id                 ↑ seasons.clubspot_camp_id
+planned session (plan_sessions) → catalog session (sessions) → Clubspot session
+```
 
-- **Plan:** as today. Each Operations Plan lists its terms with dates, and each plan offering picks one.
-- **Catalog:** no season. A catalog session knows its season only through a plan session that links to it, and a
-  Clubspot session no plan made has none.
-- **Sync from plan:** as today. It carries no season to the catalog, since there's nowhere to put it.
-- **clubspot-sync:** no change.
-- **Website:** groups by camp, as [cyc-seattle/csc-website#45](https://github.com/cyc-seattle/csc-website/pull/45)
-  does. It can't say "Spring" except through the camp's name, and Adult Learn to Sail stays one block for three
-  seasons.
-- **Sail Team:** the planning calendar and reports name an offering by its term when its session's name repeats:
-  "J Pod · Spring". Catalog → Offerings can't group by season.
-- **A copy from another year:** copies the terms, moved by whole years, as now.
-- **What migrates:** nothing. One Sail Team change to `numberedOfferings`.
-- **Left over:** every Financial Plan keeps its own seasons, which can drift; terms overlap; the catalog, the website
-  and Clubspot-only sessions have no season.
+### Fields and links
 
-### (b) One shared list of seasons, replacing `plan_terms`
+**`plan_seasons`** (new, `schemas/planning.yaml`), a plan row like `plan_sessions`:
 
-A new catalog list, `seasons`, that planned and catalog sessions point at.
+| Field            | Type                                     | Note                                                            |
+| ---------------- | ---------------------------------------- | --------------------------------------------------------------- |
+| `id`, `plan_id`  |                                          | As every plan row                                               |
+| `name`           | string, required                         | Short: "Spring", "Summer", "Fall", "Winter", "High-performance" |
+| `sort`           | integer                                  | Its place in the year, for reports and the calendar             |
+| `season_id`      | M2O `seasons`, nullable, restrict delete | The catalog season it became, written back by Sync from plan    |
+| `copied_from_id` | uuid, no foreign key                     | The row it was copied from, as on `plan_sessions`               |
 
-- **The list:** as the brief framed it, a season per year with dates (Fall 2026, Sep 1 – Nov 30). I'd rather make it
-  lasting, like a program area: Spring, Summer, Fall, Winter, each with a `sort`, no year and no dates. The year comes
-  from the Financial Plan, or from the session's dates in the catalog. It's one of the (b) decisions in section 5. The rest of this section
-  works for either.
-- **Plan:** `plan_sessions.season_id` (required in a Program Plan, like `term_id` today). A plan offering's season is
-  its planned session's, so `plan_offerings.term_id` goes. `plan_bonus_owners.term_id` becomes `season_id` ("pay this
-  bonus on Winter's net"). `plan_terms` goes, and the Operations Plan no longer lists seasons. The engine adds up P&L
-  and bonuses by season, in `sort` order, as it does by term.
-- **Catalog:** `sessions.season_id`. A camp week, a team's season, an option and a regatta each name their season, so
-  K Pod's three Fall options and J Pod's Fall are all Fall, and Adult Learn to Sail's runs are Spring, Summer or Fall.
-- **Sync from plan:** a planned session's season goes onto the catalog session it makes, and the difference shows a
-  changed season like a changed name or date.
-- **clubspot-sync:** Clubspot has no seasons. A catalog session with no planned session behind it, such as a private
-  lesson or a drop-in added mid-season, has no season until staff set one. clubspot-sync can report "session has no
-  season" as a finding, like its naming findings.
-- **Website:** can group a program's dates by season ("Spring · Mondays & Wednesdays · Mar 9 – May 21"), and split
-  Adult Learn to Sail's camp by season.
-- **Sail Team:** the planning calendar and reports name an offering "J Pod · Spring", "K Pod · Fall · Tuesdays & Wednesdays",
-  "Guppies · Week 3": the program, then the season if it's the only session that season, else the session too.
-  Catalog → Offerings gains a Season group. The Operations Plan's Terms tab goes.
-- **A copy from another year:** with lasting seasons, each planned session keeps its season; nothing to move or make.
-  With per-year seasons, the copy has to find or make next year's, a catalog write that
-  [cyc-seattle/platform#445](https://github.com/cyc-seattle/platform/pull/445) took out so any Plan Admin can copy.
-- **What migrates:**
-  1. Add `seasons` (Spring, Summer, Fall, Winter), `sessions.season_id`, `plan_sessions.season_id`,
-     `plan_bonus_owners.season_id`.
-  2. Fill planned sessions' seasons from their offerings' terms, by the term's name. The migration stops on a planned
-     session whose offerings are in different terms, and on a term named something else ("Labor Day" is a planned
-     session, not a term, so that's fine).
-  3. Fill catalog sessions' seasons from the planned sessions linked to them, and the rest from a reviewed list
-     (by camp and first day).
-  4. Switch the engine, results (`term_id`, `term_name`, `term_starts_on` on result rows become season ones), Sail
-     Team, and the website.
-  5. Drop `plan_terms`, `plan_offerings.term_id` and `plan_bonus_owners.term_id`. The published package's types change,
-     so it's a breaking release.
-  - **Frozen plans** ("2026 as originally planned", "2026 re-planned for Fall") hold terms and term links. Steps 2 and
-    5 change their rows, which only a Plan Admin turning each back into a draft and freezing it again allows
-    ([cyc-seattle/platform#415](https://github.com/cyc-seattle/platform/issues/415)). The terms map one to one by name,
-    so their results come out the same, but they're worked out again on refreeze.
+- `plan_sessions.plan_season_id`: M2O `plan_seasons`, required for a planned session in a Program Plan, in the same
+  Financial Plan.
+- No dates. A season runs from its first session's first day to its last session's last day. Term dates were guesses
+  that overlapped ([section 1](#2026-level-by-level)), and nothing but sorting read them.
+- No year. It's the Financial Plan's.
+- `plan_terms`, `plan_offerings.term_id` and `plan_bonus_owners.term_id` go. A bonus's part of the year is
+  [below](#bonuses).
 
-### (c) Model A revisited: the session is the season window, the option its own level
+**`seasons`** (new, catalog, `schemas/core.yaml`), the actual:
 
-A catalog session becomes one camp's season ("Fall", Sep 7 – Nov 22, on Fall Singlehanded), and a new `options` level
-holds what a family picks, each with its own Clubspot session link and optional dates of its own.
+| Field              | Type                                                                                    | Note                                                                                               |
+| ------------------ | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `id`               | uuid                                                                                    |                                                                                                    |
+| `name`             | string, required                                                                        | "Spring"                                                                                           |
+| `year`             | integer, required                                                                       | The Financial Plan's year. Winter 2026 runs Dec 2026 – Feb 2027, in Clubspot's "2027 Winter" camp. |
+| `sort`             | integer                                                                                 |                                                                                                    |
+| `clubspot_camp_id` | M2O `clubspot_camps`, nullable, unique, set null on delete, declared in `clubspot.yaml` | Its Clubspot camp, once Sync to Clubspot makes it or staff link it                                 |
+| `sessions`         | O2M alias                                                                               |                                                                                                    |
+| `archived_at`      | timestamp                                                                               | Soft delete                                                                                        |
 
-- **Plan:** `plan_sessions` become season windows; plan offerings pick a program, a session and an option. A camp week
-  is an option of a "Summer" session, and each regatta an option of its team's season. `plan_terms` could go, with the
-  session's name as the season, but two camps' "Fall"s are only alike by name.
-- **Catalog:** `sessions` (name, dates, camp) and `options` (session, name, optional dates, Clubspot session). An
-  offering is a program in an option, or in a session where there are none.
-- **Sync from plan:** makes sessions and options in two steps, and compares both.
-- **clubspot-sync:** the Clubspot link moves from the session to the option, since Clubspot's session is the option.
-  A camp with no options needs one option per session anyway, or two kinds of link.
-- **Website:** "Fall · Sep 7 – Nov 22" with choices under it; Weekends only still shows its own dates, from the option.
-- **Sail Team:** a K Pod Fall date change is one edit, not three. Every screen that reads sessions now reads two
-  levels.
-- **A copy from another year:** copies both levels and moves both levels' dates.
-- **What migrates:** almost all of #430 again. The 216 catalog sessions become options under new parent sessions,
-  their Clubspot links move, the readers switched in
-  [cyc-seattle/platform#434](https://github.com/cyc-seattle/platform/pull/434) and #450 switch again, and the planned
-  sessions made in [cyc-seattle/platform#443](https://github.com/cyc-seattle/platform/pull/443) are regrouped.
-- **Left over:** the season across camps is still just a matching word, so the planning P&L by season, the website,
-  and Adult Learn to Sail's one camp for three seasons still need (b)'s list or the terms.
+- `sessions.season_id`: M2O `seasons`, required, restrict delete. It replaces `sessions.clubspot_camp_id` from
+  [cyc-seattle/platform#452](https://github.com/cyc-seattle/platform/pull/452): a session's Clubspot camp is its
+  season's.
+- `catalog-rules.cjs` today gives a session linked to a Clubspot session that session's camp, refuses another
+  (`cyc_session_camp`), and moves sessions when Clubspot moves a session to another camp (`cyc_follow_clubspot_camp`).
+  Moved to seasons: a session's Clubspot session must be in its season's camp, and a season with no camp takes the
+  camp of the first Clubspot session linked to one of its sessions. When Clubspot moves a session to another camp, the
+  catalog session can't follow without changing season, so clubspot-sync reports it as a finding instead.
 
-### (d) The camp is the grouping; no term or season
+### Sync from plan
 
-The maintainer's idea, 2026-11-30: a term was always a Clubspot camp, and Adult Learn to Sail isn't split by season
-only because its camp wasn't. So drop terms and seasons and group by camp. [Section 2](#2-what-terms-feed-and-how-they-line-up-with-camps)
-mostly bears it out: within a program area, a 2026 term is one camp, or two for Singlehanded's Summer.
+Still a reviewed difference, refused on a draft, applied by a Catalog Writer
+([docs/planning-schema.md](https://github.com/cyc-seattle/platform/blob/main/docs/planning-schema.md), "The
+plan-to-catalog sync"):
 
-- **Catalog:** no change. A catalog session is in a Clubspot camp (`sessions.clubspot_camp_id`).
-- **Plan:** a new plan row, `plan_camps`, in each Program Plan: `name` with no year ("Spring Doublehanded Race
-  Team"), a short `label` ("Spring"), `sort`, `clubspot_camp_id` (the camp it became, or none), and `copied_from_id`.
-  It's a plan row because next year's camp doesn't exist in Clubspot when the plan is drafted. `plan_sessions` gains
-  `plan_camp_id`, required in a Program Plan. `plan_terms` and `plan_offerings.term_id` go. The Operations Plan's
-  charters, merchandise and storage have no camp.
-- **Engine:** the program area report groups by planned camp, in `sort` order, where it grouped by term. The
-  engine's `program_area_term` rows become one row per area and planned camp, or go, since nothing reads them.
-- **Bonuses:** the one thing a camp can't carry. The Performance Director's Fall bonus counts the Fall Singlehanded
-  camp's offerings and Boat charters' September, which is in no camp. So a bonus names its own first and last day
-  (Fall: Sep 1 – Nov 30), and counts each offering whose planned session starts in it. That gives the same bases as
-  today's terms, and a bonus's period is a term of the job, so it belongs on the bonus. Decision 5.
-- **Sync from plan:** a session it makes goes in its planned camp's Clubspot camp, so the person applying no longer
-  picks one. A planned camp with no Clubspot camp yet shows a link to make: the person picks the Clubspot camp, and the
-  link is written back to the planned camp in every Financial Plan for the year, as for sessions (`samePlannedRows`).
-  Sync to Clubspot ([cyc-seattle/platform#453](https://github.com/cyc-seattle/platform/issues/453)) could later make
-  the camp itself.
-- **clubspot-sync:** no change.
-- **Website:** no change. It already groups dates by camp
-  ([cyc-seattle/csc-website#45](https://github.com/cyc-seattle/csc-website/pull/45)).
-- **Sail Team:** the calendar takes "Spring" from the planned camp's label (below). Catalog → Offerings already
-  groups by camp. The Operations Plan's terms go.
-- **A copy from another year:** planned camps copy like planned sessions, with `clubspot_camp_id` cleared and their
-  name and label kept, since neither has a year. Nothing moves, and it makes no catalog rows.
-- **What migrates:**
-  1. Add `plan_camps` and `plan_sessions.plan_camp_id`, and the bonus's first and last day.
-  2. Make each Program Plan's planned camps from a reviewed list: one per Clubspot camp its planned sessions are in,
-     through their catalog session, and a place for each planned session with no catalog session, such as Adult Learn
-     to Sail's "Weekends, May" (Adult Learn to Sail), Regatta Support's "October" (Fall Singlehanded) and the Opti
-     clinics' "Labor Day" (Summer High-performance).
-  3. Give each bonus limited to a term that term's dates.
-  4. Switch the engine, results, Sail Team's reports and calendar, and the Data Studio views and policies.
-  5. Drop `plan_terms`, `plan_offerings.term_id` and `plan_bonus_owners.term_id`. A breaking release of the package.
-  - Frozen plans: as for (b), each is turned back into a draft, moved, and frozen again. Their totals come out the
-    same; only their report groups change.
+1. **Seasons.** Each planned season with no `season_id` is a make: name, year, sort. Planned seasons with the same
+   name across the year's Financial Plans, linked by `copied_from_id`, make one, and the id is written back to each
+   (`samePlannedRows`, as for sessions). If the catalog already has a live season with that name and year, and the
+   placement in decision 1 allows, it links to it instead. A changed name shows as a change.
+2. **Sessions**, as now, each made in its planned season's catalog season. The person applying no longer picks a
+   Clubspot camp for each session (sail-team `plan-sync.ts` `context.camps`); a session's camp is its season's.
+3. **Offerings**, as now.
 
-**Adult Learn to Sail** under (d):
+### Clubspot
 
-- **One camp, as now.** Its sessions' names already say when they run ("Weekdays, May 12th – 28th"), so the calendar
-  and reports read "Adult Learn to Sail · Weekdays, May 12th – 28th" and need no season. The Learn to Sail report shows
-  one group, Adult Learn to Sail, then Open Boating. Learn to Sail has no bonus, so nothing is paid by season there.
-- **Or three camps in Clubspot,** "2027 Spring Adult Learn to Sail" and so on. The report would split by season, at the
-  cost of three registration pages and three camps to set up each year. Nothing financial needs it. Decision 6.
+- **Sync to Clubspot** ([cyc-seattle/platform#453](https://github.com/cyc-seattle/platform/issues/453), not scoped
+  yet) makes a Clubspot camp for each catalog season with none, and writes `seasons.clubspot_camp_id`. Until it's
+  built, staff make the camp in Clubspot and link it on the season.
+- **clubspot-sync** reads camps as now. `session-names.ts` and `session-findings.ts` group a camp's sessions by
+  `clubspot_camp_id`; they read it through the season.
+- **Backfill.** Every catalog session has a camp today: all 216, per #430's step 9. One catalog season per Clubspot
+  camp, 2024 to 2027, from a reviewed list with short names ("Spring", "Fall", "High-performance"), gives every
+  session its season.
 
-**The calendar label** under (d). It needs "Spring" from somewhere:
+### Names
 
-- **A short label on the planned camp** ("Spring", "Fall", "High-performance"), typed once and copied every year.
-  _Recommended._
-- **Worked out from the camp's name,** by dropping the year and the words it shares with the program's group:
-  "2026 Spring Doublehanded Race Team" less "Doublehanded Race Team" is "Spring". It's guesswork, like the name parsing
-  #450 removed, and "2026 Summer High-performance programs" has no group to drop.
-- **The camp's full name:** "J Pod · Spring Doublehanded Race Team". Never wrong, but long in a calendar lane.
+**Labels** put together the program, the season and the session. In the planning calendar, reports and Catalog →
+Offerings:
 
-The rule, with the label: the program, then the session's name when the program is in one camp ("Guppies · Week 3",
-"Adult Learn to Sail · Weekdays, May 12th – 28th"); else the camp's label when it has one session in that camp
-("J Pod · Spring"); else both ("K Pod · Fall · Tuesdays & Wednesdays").
+- The program and the session, when the program is in one season that year: "Guppies Sailing · Week 3", "Open
+  Boating · Summer".
+- The program and the season, when it has one session in that season: "J Pod · Spring", "J Pod · Fall".
+- All three otherwise: "K Pod · Fall · Tuesdays & Wednesdays", "Regatta Support · Fall · Pumpkin Bowl".
 
-### Side by side
+**A Clubspot camp's full name** ("2026 Spring Doublehanded Race Team") is what Sync to Clubspot would name a camp it
+makes. A season holds several programs, so "season + program" doesn't give it. The nearest rule is the year, the
+season, and the program group all its programs share. Against 2026's camps:
 
-|                                            | (a) Terms, as is          | (b) Shared seasons                                   | (c) Session + option            | (d) Camps                                                     |
-| ------------------------------------------ | ------------------------- | ---------------------------------------------------- | ------------------------------- | ------------------------------------------------------------- |
-| "J Pod · Spring" on the calendar           | Yes, from the term        | Yes, from the session's season                       | Yes, from the session's name    | Yes, from the planned camp's label                            |
-| Same grouping in every Financial Plan      | No, each plan has its own | Yes                                                  | No, each plan's sessions        | Yes once linked: each planned camp links to one Clubspot camp |
-| Grouping in the catalog and on the website | No                        | Yes                                                  | Per camp only                   | Yes, the camp, as now                                         |
-| Adult Learn to Sail by season              | Plan only                 | Yes                                                  | Yes, three sessions in one camp | Only if its camp is split in Clubspot                         |
-| Spring, Summer, Fall across areas          | Yes, by term name         | Yes                                                  | By name only                    | No                                                            |
-| Bonus by period                            | By term                   | By season                                            | By term                         | By the bonus's own dates                                      |
-| Concepts                                   | Term, session             | Season, session                                      | Session, option                 | Camp, session                                                 |
-| Copy from another year                     | Moves terms               | Nothing to move (lasting seasons)                    | Moves both levels               | Nothing to move                                               |
-| Size of the change                         | One Sail Team PR          | A schema PR, a data move, engine, Sail Team, website | Most of #430 again              | A schema PR, a data move, engine, Sail Team                   |
+| Clubspot camp                         | Season                            | Its programs' groups                                                                       | Year + season + shared group                 | Matches? |
+| ------------------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------- | -------- |
+| 2026 Spring Doublehanded Race Team    | Spring                            | J Pod, K Pod, L Pod, all in Doublehanded Race Team                                         | 2026 Spring Doublehanded Race Team           | Yes      |
+| 2026 Fall Doublehanded Race Team      | Fall                              | The same                                                                                   | 2026 Fall Doublehanded Race Team             | Yes      |
+| 2026 Summer 420 Race Team             | Summer                            | 420 Race Team                                                                              | 2026 Summer 420 Race Team                    | Yes      |
+| 2026 Spring Singlehanded Race Teams   | Spring                            | Opti Race Team, ILCA Race Team, both in Junior Race Teams                                  | 2026 Spring Junior Race Teams                | No       |
+| 2026 Fall Singlehanded Race Teams     | Fall                              | Opti and ILCA Race Teams; Regatta Support and Singlehanded Private Lessons are in no group | None shared                                  | No       |
+| 2026 Summer Sailing Camps             | Summer                            | Guppies, Youth Sailing, Teen Sailing, all in Summer Camps                                  | 2026 Summer Summer Camps                     | No       |
+| 2026 Summer High-performance programs | High-performance                  | Performance Clinics; ILCA Advanced, Regatta Support and private lessons in no group        | None shared                                  | No       |
+| 2026 Adult Learn to Sail              | Spring, Summer, Fall (decision 3) | Adult Sailing Classes                                                                      | 2026 Spring Adult Sailing Classes            | No       |
+| 2026 Open Boating                     | Summer                            | None                                                                                       | The program's name: 2026 Summer Open Boating | Close    |
 
-## 4. Recommendation
+Three of nine come out right. So a camp's full name needs a typed part (decision 6), or staff name the camp.
 
-**(d): group by camp, with no term or season.** It uses a grouping Clubspot, the catalog and the website already have,
-and removes a concept rather than adding one. Within each program area, 2026's terms were already its camps, apart
-from Learn to Sail, where the camp was set up for the whole year and the session names say when. The two things terms
-did that a camp can't are small: a bonus gets its own first and last day, and the calendar gets a short label for each
-planned camp. Sessions on a camp's edge, such as the Labor Day clinics, sit in the camp they're sold in, which is
-where their registrations already are.
+### The website
 
-Choose **(b)** instead if staff want to read Spring, Summer or Fall across program areas, which nothing does today.
-(a) keeps two groupings that mostly say the same thing, and (c) redoes #430.
+Today it groups a program's dates by Clubspot camp, headed by the camp's name, and shows an offering only in a camp it
+reads (`programDates` in `src/lib/model.ts`). With seasons:
 
-Until this lands, the calendar keeps showing "Mar 1": #430's comment says no stopgap label fix.
+- It reads `seasons` (name, year, sort, `clubspot_camp_id`) and each session's `season_id`. The Website Build policy
+  and `WEBSITE_CATALOG_READS` gain `seasons`; the snapshot's offering takes `clubspot_camp_id` from its season.
+- It groups by season, headed "Spring 2026", since the program's page already names the program. Register, "opens
+  on" and "closed" still come from the season's Clubspot camp and the class, as now.
+- An offering still shows only once its season has a Clubspot camp, so plans never reach the public site before
+  registration exists.
 
-## 5. Decisions for the maintainer
+### Sail Team
 
-1. **What groups offerings within a year?**
-   - (d) The camp: planned camps in the plan, Clubspot camps in the catalog; no terms or seasons. _Recommended._
-   - (b) One shared list of seasons that planned and catalog sessions point at, replacing `plan_terms`.
-   - (a) Keep `plan_terms`; Sail Team's labels read the term.
-   - (c) Split catalog sessions into season windows and options, as model A.
-2. **Where do planned camps live?**
-   - In each Program Plan, beside its planned sessions. No 2026 camp has programs from two program areas.
-     _Recommended._
-   - In the Operations Plan, shared by every Program Plan, as terms are today.
-3. **Must a planned session in a Program Plan have a planned camp?**
-   - Yes, as the plan's sessions are what's sold in camps. _Recommended._
-   - No; one in no camp is reported in its own group, as an offering in no term is today.
-4. **Where does the calendar's "Spring" come from?**
-   - A short label on each planned camp ("Spring"), typed once and copied each year. _Recommended._
-   - Worked out from the camp's name.
-   - The camp's full name ("J Pod · Spring Doublehanded Race Team").
-5. **How does a bonus limited to part of the year say which part?**
-   - Its own first and last day; it counts each offering whose planned session starts in them. Gives the same bases as
-     today's terms, Boat charters included. _Recommended._
-   - A list of planned camps. Boat charters, in no camp, would drop out of the Fall bonus.
+- **Catalog → Offerings:** "Group by Camp" becomes "Group by Season" ("Fall 2026", with its Clubspot camp's name and
+  link). Each row's label as above.
+- **Clubspot → Camps** stays Clubspot's own list, with a column for the catalog season each camp is linked to, and a
+  warning for a camp no season links.
+- **Sync from plan's review** shows season makes first, and stops asking for a camp per session.
+- **Plans:** the program area report groups by planned season where it grouped by term. The calendar labels as above.
+  The Operations Plan's Terms go.
+
+### Bonuses
+
+A bonus by term is worked out on that term's net alone. The one in 2026 and the 2027 draft is the Performance
+Director's, with a Fall bonus and a Winter bonus, on the singlehanded teams, Regatta Support, ILCA Regatta Support,
+Singlehanded Private Lessons, and Boat charters. Boat charters is in the Operations Plan, in no program area, and its
+"September" is in no Clubspot camp.
+
+- If planned seasons are per Program Plan (decision 1), the Fall bonus can't name one season: Singlehanded's Fall and
+  Boat charters' September are in different plans.
+- So a bonus names its own first and last day, and counts each offering whose planned session starts in them. Fall,
+  Sep 1 – Nov 30, gives the same base as the Fall term, Boat charters included. A bonus's period is part of the job,
+  not of the calendar, so it belongs on the bonus (decision 2).
+- The results' term columns (`term_id`, `term_name`, `term_starts_on` on `plan_result_pnl` and
+  `plan_result_bonuses`) become the bonus's period on bonus rows, and the planned season on P&L rows, or the term P&L
+  rows go, since Sail Team doesn't read them.
+
+### A copy from another year
+
+`copyParent` copies `plan_seasons` like any row and remaps `plan_season_id`. A copy for the same year keeps
+`season_id`; one from another year clears it, so Sync from plan makes next year's seasons. Seasons have no dates or
+year, so nothing moves (`moveDates` loses its `plan_terms` case). A bonus's first and last day move by whole years.
+It still makes no catalog rows, so any Plan Admin can start one.
+
+### Frozen 2026 plans
+
+"2026 as originally planned" and "2026 re-planned for Fall" hold terms and term links. Moving them adds planned
+seasons, sets each planned session's season, and drops terms, which only a Plan Admin turning each back into a draft
+and freezing it again allows ([cyc-seattle/platform#415](https://github.com/cyc-seattle/platform/issues/415)). Their
+totals come out the same. Their report groups change where a term was two seasons, such as Singlehanded's Summer,
+or one season ran through several terms, such as Adult Learn to Sail. Each planned season's `season_id` is set to the
+backfilled catalog season for its Clubspot camp, so Sync from plan doesn't make 2026's seasons again.
+
+### Migration, in dependency order
+
+1. Schema: add `seasons`, nullable `sessions.season_id`, `plan_seasons`, nullable `plan_sessions.plan_season_id`, and
+   the bonus's first and last day.
+2. Backfill catalog seasons, one per Clubspot camp, from a reviewed list, and set every session's `season_id`.
+3. Make planned seasons in every Financial Plan from a reviewed list: one per catalog season its planned sessions
+   reach, plus a place for each planned session with no actual, such as Adult Learn to Sail's "Weekends, May", Regatta
+   Support's "October" (Fall) and the Opti clinics' "Labor Day" (High-performance). Frozen plans are turned back into
+   drafts for it and frozen again. Bonuses limited to a term take its dates.
+4. Switch readers: the engine and results, Sync from plan, clubspot-sync and `catalog-rules.cjs`, Sail Team, the
+   website, Data Studio views and policies.
+5. Make `season_id` and `plan_season_id` required; drop `sessions.clubspot_camp_id`, `plan_terms`,
+   `plan_offerings.term_id` and `plan_bonus_owners.term_id`. The published package's types change, so it's a
+   breaking release.
+
+## 4. What was decided against
+
+- **(a) Keep `plan_terms`, labels from the term.** Two groupings that mostly say the same thing, and the catalog has
+  none of its own.
+- **(b) One shared list of seasons across program areas.** It was the first recommendation. It survives as decision
+  1's second option: planned seasons in the Operations Plan.
+- **(c) Split sessions into a season window and options (model A).** Fixes only K Pod's three repeated Fall dates,
+  and redoes #430.
+- **(d) as first written, planned camps linked to Clubspot camps by Sync from plan.** Sync from plan runs before the
+  camp exists, so the catalog needs its own season; and "camp" isn't a word for adult classes.
+
+## 5. Decisions still open
+
+1. **Where do planned seasons live?**
+   - In each Program Plan, beside its planned sessions. Each is one catalog season and one Clubspot camp, as no 2026
+     camp has programs from two program areas. Doublehanded's Fall and Singlehanded's Fall are two seasons, as they
+     are two camps today. _Recommended._
+   - In the Operations Plan, one list every Program Plan shares, as terms are. Then a catalog season such as "Fall
+     2026" holds every area's Fall sessions, so it's one Clubspot camp for the Doublehanded and Singlehanded teams
+     and Adult Learn to Sail together, unlike any 2026 camp. Keeping a camp per area would take a catalog season per
+     planned season and area, which brings the area back into the season. It does let the Fall bonus name Fall.
+2. **How does a bonus limited to part of the year say which part?**
+   - Its own first and last day; it counts each offering whose planned session starts in them. The Fall bonus keeps
+     Boat charters. _Recommended._
+   - It names planned seasons. With seasons per Program Plan, Boat charters (in the Operations Plan) drops out of the
+     Fall bonus unless the Operations Plan gets seasons too.
    - No limit: a bonus is on the year. The Fall and Winter bonuses become one, and a loss in one lowers the other.
-6. **Adult Learn to Sail: one camp, or one per season?**
-   - One camp, as now; its session names say when. _Recommended._
-   - A Spring, a Summer and a Fall camp in Clubspot each year.
-7. **How does the calendar name an offering?**
-   - The program, then the session when the program is in one camp ("Guppies · Week 3"), else the camp's label when
-     it has one session there ("J Pod · Spring"), else both ("K Pod · Fall · Tuesdays & Wednesdays"). _Recommended._
-   - Always the program, the camp's label and the session: "J Pod · Spring · Mondays & Wednesdays". Longer, never
-     ambiguous.
-8. **How do the frozen 2026 plans move off terms?**
+3. **Adult Learn to Sail: one season or three?**
+   - Spring, Summer and Fall, as staff think of it. Sync to Clubspot, or staff, would then make three Clubspot camps a
+     year, so sailors see three registration pages, and labels read "Adult Learn to Sail · Spring · Weekdays, May 12th – 28th".
+     _Recommended,_ since the one camp was only how Clubspot was set up.
+   - One season for the year, as its camp is now. It needs a short name that isn't a time of year, such as "Classes",
+     and labels read "Adult Learn to Sail · Weekdays, May 12th – 28th".
+4. **Singlehanded's summer: one season or two?**
+   - Two, as Clubspot has them: "Summer" for the race teams and "High-performance" for the clinics, ILCA Advanced and
+     its regattas. _Recommended_, as families sign up for them apart.
+   - One "Summer", so one Clubspot camp for both.
+5. **Must every catalog session be in a season?**
+   - Yes, after the backfill. A session staff add in Clubspot mid-season, such as a private lesson, goes in its
+     camp's season. _Recommended._
+   - No; one in no season has no Clubspot camp, so the website doesn't show it.
+6. **What's a Clubspot camp's full name, for Sync to Clubspot?**
+   - A second, longer name on the planned season ("Singlehanded Race Teams"), copied every year, which Sync to Clubspot
+     puts after the year and the season's name: "2027 Fall Singlehanded Race Teams". _Recommended._
+   - Put together from the year, the season and the group its programs share; right for three of 2026's nine camps
+     ([Names](#names)).
+   - Staff name the camp in Clubspot; Sync to Clubspot only fills a camp they made. This belongs to #453's scoping
+     either way.
+7. **How do the frozen 2026 plans move off terms?**
    - A Plan Admin turns each back into a draft, the migration moves it, and each is frozen again, as decision 9 of
      #430 did for the repoints. Totals come out the same. _Recommended._
    - A reviewed one-off migration changes the frozen rows in place, as `cyc0022` did once. Faster, but it breaks the
      "frozen never changes" rule again.
-
-If the answer to 1 is (b) instead, three more decisions follow:
-
-- **Is a season a lasting name or one per year?** Lasting (Spring, Summer, Fall, Winter, in order, no dates), so a
-  copy from another year needs nothing new, _recommended_; or per year with dates, which a Catalog Writer makes first.
-- **What's it called?** "Season", the word staff use, _recommended_; or "term", as the Operations Plan says today.
-- **What has the season?** The session, so K Pod's three Fall options can't disagree, _recommended_; or each
-  offering, as `term_id` is today.
