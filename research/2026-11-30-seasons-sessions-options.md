@@ -28,9 +28,19 @@ and Clubspot camps, read through Directus. Nothing was written to prod.
   that overlap and differ between plans. In the catalog it's nowhere: the camp's name ("2026 Fall Doublehanded Race
   Team") hints at it, but the Adult Learn to Sail camp runs Spring, Summer and Fall. Offerings' own names used to carry
   it ("J Pod Spring"), and [cyc-seattle/platform#450](https://github.com/cyc-seattle/platform/pull/450) dropped them.
-- **Recommendation: model (b), one shared list of seasons,** with no dates and no year: Spring, Summer, Fall, Winter,
-  in order. Each session, planned and catalog, is in one season. It replaces `plan_terms`. Labels become "J Pod ·
-  Spring", "K Pod · Fall · Tue & Wed", "Guppies · Week 3".
+- **The maintainer's answer, 2026-11-30:** "You say that 'term' isn't a camp - but that's exactly how we used it
+  before with Clubspot. Adult LTS isn't split into seasons in Clubspot, because and only because, that's how we setup
+  the Clubspot camp for it... It's 'term' or 'season' was just an artifact of that. So maybe I never needed term or
+  season at all?" That's model (d), added below.
+- **Within each program area, 2026's terms are its camps,** apart from Learn to Sail, a few sessions on the edge of a
+  camp, and Singlehanded's Summer, which is two camps ([section 2](#2-what-terms-feed-and-how-they-line-up-with-camps)).
+  Nothing adds up a term across program areas. Terms feed one thing a camp can't: the Performance Director's Fall
+  bonus counts Boat charters, which isn't in any camp.
+- **Recommendation: model (d), the camp is the grouping.** No terms and no seasons. A plan gets planned camps, which
+  Sync from plan links to Clubspot camps, and a bonus names its own first and last day. Labels become "J Pod · Spring"
+  (from the planned camp's short label), "K Pod · Fall · Tuesdays & Wednesdays", "Guppies · Week 3". Model (b), one
+  shared list of seasons, was the recommendation before the maintainer's answer, and stays the choice if staff want
+  Spring, Summer and Fall across program areas.
 
 ## Why the calendar says "Mar 1"
 
@@ -51,26 +61,26 @@ Fall, but the label doesn't look at it.
 
 ### 2026, level by level
 
-| Programs                                    | Season (plan term)                                                                | Session                                                                                                     | Options                                                                                                                                                         |
-| ------------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Summer camps (Guppies, Youth, Teen)         | Summer                                                                            | Week 1 … Week 10, Jun 22 – Aug 28, on "2026 Summer Sailing Camps"                                           | None                                                                                                                                                            |
-| J Pod                                       | Spring, Fall                                                                      | Spring Doublehanded (Mar 9 – May 21), Fall Doublehanded (Sep 8 – Nov 1), one camp each                      | One each, both called "Mondays & Wednesdays"                                                                                                                    |
-| K Pod                                       | Spring, Fall                                                                      | The same two                                                                                                | Spring: one, "Tuesdays, Wednesdays or Thursdays". Fall: three, "Tue & Thu", "Tue & Wed", "Wed & Thu", same dates. The plan has one Fall row, "Tue & Thu"        |
-| L Pod                                       | Spring, Fall                                                                      | The same two                                                                                                | "Tuesdays & Thursdays" each season; in Fall it shares that Clubspot session with K Pod                                                                          |
-| Singlehanded race teams (Opti, ILCA)        | Spring, Summer, Fall, Winter                                                      | One camp per season. Fall: Sep 7 – Nov 22                                                                   | Fall: "Full program" (7 classes), and for the regional teams "Weekends only" (Sep 19 – Nov 22) and "Weekdays, by the session" (Sep 7 – Nov 1). Winter: drop-ins |
-| Adult Learn to Sail                         | Spring, Summer, Fall: one camp, "2026 Adult Learn to Sail", covers all three      | Seven runs, such as "Weekdays, May 12th – 28th"                                                             | None. The plan planned it by month ("Weekends, May", "Weekdays, July")                                                                                          |
-| Regattas (Regatta Support, 420 Race Team)   | Summer, Fall                                                                      | Each regatta is a session in a team's camp, such as Pumpkin Bowl or JAM Regatta; a "3-Pack" spans Aug – Sep | The 3-Pack is a bundle option across three regattas. The plan planned Regatta Support by month                                                                  |
-| Open Boating                                | Spring, Summer, Fall in the first 2026 plan (by month); not in the re-planned one | One, "Summer", May 12 – Oct 4, its own camp                                                                 | None                                                                                                                                                            |
-| Clinics (Opti and ILCA Performance Clinics) | Summer, and "Labor Day" in Fall                                                   | Clinic weekends and days on "2026 Summer High-performance programs", which runs into September              | "Full program", "Full week", single days of a five-day clinic                                                                                                   |
-| ILCA Advanced                               | Summer                                                                            | Same camp                                                                                                   | "Full program", "June", "July", "August"                                                                                                                        |
+| Programs                                    | Season (plan term)                                                                | Session                                                                                                     | Options                                                                                                                                                                                                 |
+| ------------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Summer camps (Guppies, Youth, Teen)         | Summer                                                                            | Week 1 … Week 10, Jun 22 – Aug 28, on "2026 Summer Sailing Camps"                                           | None                                                                                                                                                                                                    |
+| J Pod                                       | Spring, Fall                                                                      | Spring Doublehanded (Mar 9 – May 21), Fall Doublehanded (Sep 8 – Nov 1), one camp each                      | One each, both called "Mondays & Wednesdays"                                                                                                                                                            |
+| K Pod                                       | Spring, Fall                                                                      | The same two                                                                                                | Spring: one, "Tuesdays, Wednesdays or Thursdays". Fall: three, "Tuesdays & Thursdays", "Tuesdays & Wednesdays", "Wednesdays & Thursdays", same dates. The plan has one Fall row, "Tuesdays & Thursdays" |
+| L Pod                                       | Spring, Fall                                                                      | The same two                                                                                                | "Tuesdays & Thursdays" each season; in Fall it shares that Clubspot session with K Pod                                                                                                                  |
+| Singlehanded race teams (Opti, ILCA)        | Spring, Summer, Fall, Winter                                                      | One camp per season. Fall: Sep 7 – Nov 22                                                                   | Fall: "Full program" (7 classes), and for the regional teams "Weekends only" (Sep 19 – Nov 22) and "Weekdays, by the session" (Sep 7 – Nov 1). Winter: drop-ins                                         |
+| Adult Learn to Sail                         | Spring, Summer, Fall: one camp, "2026 Adult Learn to Sail", covers all three      | Seven runs, such as "Weekdays, May 12th – 28th"                                                             | None. The plan planned it by month ("Weekends, May", "Weekdays, July")                                                                                                                                  |
+| Regattas (Regatta Support, 420 Race Team)   | Summer, Fall                                                                      | Each regatta is a session in a team's camp, such as Pumpkin Bowl or JAM Regatta; a "3-Pack" spans Aug – Sep | The 3-Pack is a bundle option across three regattas. The plan planned Regatta Support by month                                                                                                          |
+| Open Boating                                | Spring, Summer, Fall in the first 2026 plan (by month); not in the re-planned one | One, "Summer", May 12 – Oct 4, its own camp                                                                 | None                                                                                                                                                                                                    |
+| Clinics (Opti and ILCA Performance Clinics) | Summer, and "Labor Day" in Fall                                                   | Clinic weekends and days on "2026 Summer High-performance programs", which runs into September              | "Full program", "Full week", single days of a five-day clinic                                                                                                                                           |
+| ILCA Advanced                               | Summer                                                                            | Same camp                                                                                                   | "Full program", "June", "July", "August"                                                                                                                                                                |
 
 What this shows:
 
-- **A season holds sessions from several camps.** Fall 2026 has Fall Doublehanded, Fall Singlehanded, Adult Learn to
-  Sail's September runs, the Labor Day clinics on the Summer High-performance camp, and Octoberfest on the Summer 420
-  camp. So a camp can't stand in for the season.
-- **A camp can hold several seasons.** Adult Learn to Sail is one camp for Spring, Summer and Fall. The Winter
-  Singlehanded camp starts with a Thanksgiving clinic in November.
+- **Across program areas, a season holds sessions from several camps.** Fall 2026 has Fall Doublehanded, Fall
+  Singlehanded, Adult Learn to Sail's September runs, the Labor Day clinics on the Summer High-performance camp, and
+  Octoberfest on the Summer 420 camp. Within one area it's mostly one camp ([section 2](#2-what-terms-feed-and-how-they-line-up-with-camps)).
+- **A camp can hold several seasons.** Adult Learn to Sail is one camp for Spring, Summer and Fall, because that's how
+  its Clubspot camp was set up. The Winter Singlehanded camp starts with a Thanksgiving clinic in November.
 - **A session is in one season.** No 2026 session needs two. The nearest is the 420 "3-Pack" (Aug 14 – Sep 13), which
   staff would put in Summer.
 - **A season's dates aren't a fact.** Fall is Sep 8 – Nov 1 for the doublehanded teams and Sep 7 – Nov 22 for the
@@ -79,7 +89,45 @@ What this shows:
   Summer on Jun 6. The engine reads term dates only to sort terms (`compareTerms` in `src/planning/terms.ts`). No
   number depends on them.
 
-## 2. Three models
+## 2. What terms feed, and how they line up with camps
+
+Read in platform's `src/planning/engine.ts`, `bonus.ts`, `terms.ts` and `stacks/backend/frozen-plans.cjs`, and
+sail-team's `src/model/reports.ts`, `src/components/plans/reports/program-area-report.tsx`,
+`src/components/plans/assumptions.tsx` and `src/directus/plan-inputs.ts`. The 2026 rows are from "2026 with winter
+programming", the plan in force since Nov 18.
+
+### Everything terms feed
+
+| What                         | Where                                                                                                        | What it does with a term                                                                                                                                                                     |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Program area report          | sail-team `program-area-report.tsx`, `byTermAndProgram`                                                      | Groups an area's offerings into rows by term, then program, with a subtotal row for each term. It's row groups, not P&L columns, and Sail Team adds them up itself from the offerings.       |
+| Term P&L rows in the results | platform `engine.ts` `summarize`: `program_area_term` rows                                                   | One P&L row per program area and term. Each is inside one area. Sail Team doesn't read them: only its types and mocks name `program_area_term`.                                              |
+| Bonuses by term              | platform `bonus.ts` `bookBonuses`; sail-team `assumptions.tsx` "Bonus amounts"                               | A bonus owner's bonus is worked out on each term's net separately, so a loss in one term doesn't lower another's. A bonus limited to one term (`plan_bonus_owners.term_id`) pays only on it. |
+| Labels                       | sail-team `numberedOfferings`                                                                                | Not today; it's what the "Mar 1" fix would use.                                                                                                                                              |
+| The Operations Plan's terms  | `plan_terms`; Data Studio views and policies (`default-views.ts`, `policies.ts`); sail-team `plan-inputs.ts` | The list of terms, with dates used only to sort.                                                                                                                                             |
+| Frozen results               | `frozen-plans.cjs` `resultRows`                                                                              | A result row keeps its term's name and first day, so an old plan's results read without its rows.                                                                                            |
+| A copy from another year     | `frozen-plans.cjs` `moveDates`                                                                               | Moves each term's dates by whole years.                                                                                                                                                      |
+
+**Nothing adds up a term across program areas.** The engine's term rows are per area, and the Overview doesn't group
+by term. The only thing that crosses areas is a bonus's base, which counts the owner's products wherever they are. In
+2026 there's one bonus owner, the Performance Director, with a Fall bonus and a Winter bonus (in "2026 with winter
+programming", "2026 re-planned for Fall - with bonus" and the 2027 draft). Its products are the singlehanded race
+teams, Regatta Support, ILCA Regatta Support, Singlehanded Private Lessons, and Boat charters, which is in no program
+area and no camp. Boat charters' "September" is in Fall, so it counts in the Fall bonus.
+
+### Terms against camps, by program area
+
+| Program area                 | Terms in the plan            | Clubspot camps its sessions are in                                                                                                         | Line up?                                                                                                                                                                                                                                                                  |
+| ---------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Summer                       | Summer                       | 2026 Summer Sailing Camps                                                                                                                  | Yes, one to one.                                                                                                                                                                                                                                                          |
+| Doublehanded                 | Spring, Fall                 | 2026 Spring Doublehanded Race Team, 2026 Fall Doublehanded Race Team; also 2026 Summer 420 Race Team, which the plan in force doesn't plan | Yes, one to one. The 420 camp's Octoberfest (Sep 12 – 13) falls in Fall's dates on a summer camp.                                                                                                                                                                         |
+| Singlehanded                 | Spring, Summer, Fall, Winter | Spring, Summer and Fall Singlehanded Race Teams; 2026 Summer High-performance programs; 2027 Winter Singlehanded Race Teams                | Mostly. Summer is two camps, the race teams and the high-performance programs. The Labor Day clinics (Sep 5 – 7, Fall in the plan) are on the summer high-performance camp. The Thanksgiving clinic and November private lessons are on the Winter camp, so Fall by date. |
+| Learn to Sail                | Spring, Summer, Fall         | 2026 Adult Learn to Sail (May – Oct); 2026 Open Boating (May – Oct)                                                                        | No. Each camp runs through all three terms.                                                                                                                                                                                                                               |
+| None (charters, merchandise) | Fall for charters; none      | None                                                                                                                                       | No camp.                                                                                                                                                                                                                                                                  |
+
+No 2026 camp has programs from two program areas.
+
+## 3. Four models
 
 ### (a) Keep model B and `plan_terms`; the label reads the term
 
@@ -106,7 +154,7 @@ A new catalog list, `seasons`, that planned and catalog sessions point at.
 
 - **The list:** as the brief framed it, a season per year with dates (Fall 2026, Sep 1 – Nov 30). I'd rather make it
   lasting, like a program area: Spring, Summer, Fall, Winter, each with a `sort`, no year and no dates. The year comes
-  from the Financial Plan, or from the session's dates in the catalog. That's decision 2. The rest of this section
+  from the Financial Plan, or from the session's dates in the catalog. It's one of the (b) decisions in section 5. The rest of this section
   works for either.
 - **Plan:** `plan_sessions.season_id` (required in a Program Plan, like `term_id` today). A plan offering's season is
   its planned session's, so `plan_offerings.term_id` goes. `plan_bonus_owners.term_id` becomes `season_id` ("pay this
@@ -121,7 +169,7 @@ A new catalog list, `seasons`, that planned and catalog sessions point at.
   season" as a finding, like its naming findings.
 - **Website:** can group a program's dates by season ("Spring · Mondays & Wednesdays · Mar 9 – May 21"), and split
   Adult Learn to Sail's camp by season.
-- **Sail Team:** the planning calendar and reports name an offering "J Pod · Spring", "K Pod · Fall · Tue & Wed",
+- **Sail Team:** the planning calendar and reports name an offering "J Pod · Spring", "K Pod · Fall · Tuesdays & Wednesdays",
   "Guppies · Week 3": the program, then the season if it's the only session that season, else the session too.
   Catalog → Offerings gains a Season group. The Operations Plan's Terms tab goes.
 - **A copy from another year:** with lasting seasons, each planned session keeps its season; nothing to move or make.
@@ -168,63 +216,138 @@ holds what a family picks, each with its own Clubspot session link and optional 
 - **Left over:** the season across camps is still just a matching word, so the planning P&L by season, the website,
   and Adult Learn to Sail's one camp for three seasons still need (b)'s list or the terms.
 
+### (d) The camp is the grouping; no term or season
+
+The maintainer's idea, 2026-11-30: a term was always a Clubspot camp, and Adult Learn to Sail isn't split by season
+only because its camp wasn't. So drop terms and seasons and group by camp. [Section 2](#2-what-terms-feed-and-how-they-line-up-with-camps)
+mostly bears it out: within a program area, a 2026 term is one camp, or two for Singlehanded's Summer.
+
+- **Catalog:** no change. A catalog session is in a Clubspot camp (`sessions.clubspot_camp_id`).
+- **Plan:** a new plan row, `plan_camps`, in each Program Plan: `name` with no year ("Spring Doublehanded Race
+  Team"), a short `label` ("Spring"), `sort`, `clubspot_camp_id` (the camp it became, or none), and `copied_from_id`.
+  It's a plan row because next year's camp doesn't exist in Clubspot when the plan is drafted. `plan_sessions` gains
+  `plan_camp_id`, required in a Program Plan. `plan_terms` and `plan_offerings.term_id` go. The Operations Plan's
+  charters, merchandise and storage have no camp.
+- **Engine:** the program area report groups by planned camp, in `sort` order, where it grouped by term. The
+  engine's `program_area_term` rows become one row per area and planned camp, or go, since nothing reads them.
+- **Bonuses:** the one thing a camp can't carry. The Performance Director's Fall bonus counts the Fall Singlehanded
+  camp's offerings and Boat charters' September, which is in no camp. So a bonus names its own first and last day
+  (Fall: Sep 1 – Nov 30), and counts each offering whose planned session starts in it. That gives the same bases as
+  today's terms, and a bonus's period is a term of the job, so it belongs on the bonus. Decision 5.
+- **Sync from plan:** a session it makes goes in its planned camp's Clubspot camp, so the person applying no longer
+  picks one. A planned camp with no Clubspot camp yet shows a link to make: the person picks the Clubspot camp, and the
+  link is written back to the planned camp in every Financial Plan for the year, as for sessions (`samePlannedRows`).
+  Sync to Clubspot ([cyc-seattle/platform#453](https://github.com/cyc-seattle/platform/issues/453)) could later make
+  the camp itself.
+- **clubspot-sync:** no change.
+- **Website:** no change. It already groups dates by camp
+  ([cyc-seattle/csc-website#45](https://github.com/cyc-seattle/csc-website/pull/45)).
+- **Sail Team:** the calendar takes "Spring" from the planned camp's label (below). Catalog → Offerings already
+  groups by camp. The Operations Plan's terms go.
+- **A copy from another year:** planned camps copy like planned sessions, with `clubspot_camp_id` cleared and their
+  name and label kept, since neither has a year. Nothing moves, and it makes no catalog rows.
+- **What migrates:**
+  1. Add `plan_camps` and `plan_sessions.plan_camp_id`, and the bonus's first and last day.
+  2. Make each Program Plan's planned camps from a reviewed list: one per Clubspot camp its planned sessions are in,
+     through their catalog session, and a place for each planned session with no catalog session, such as Adult Learn
+     to Sail's "Weekends, May" (Adult Learn to Sail), Regatta Support's "October" (Fall Singlehanded) and the Opti
+     clinics' "Labor Day" (Summer High-performance).
+  3. Give each bonus limited to a term that term's dates.
+  4. Switch the engine, results, Sail Team's reports and calendar, and the Data Studio views and policies.
+  5. Drop `plan_terms`, `plan_offerings.term_id` and `plan_bonus_owners.term_id`. A breaking release of the package.
+  - Frozen plans: as for (b), each is turned back into a draft, moved, and frozen again. Their totals come out the
+    same; only their report groups change.
+
+**Adult Learn to Sail** under (d):
+
+- **One camp, as now.** Its sessions' names already say when they run ("Weekdays, May 12th – 28th"), so the calendar
+  and reports read "Adult Learn to Sail · Weekdays, May 12th – 28th" and need no season. The Learn to Sail report shows
+  one group, Adult Learn to Sail, then Open Boating. Learn to Sail has no bonus, so nothing is paid by season there.
+- **Or three camps in Clubspot,** "2027 Spring Adult Learn to Sail" and so on. The report would split by season, at the
+  cost of three registration pages and three camps to set up each year. Nothing financial needs it. Decision 6.
+
+**The calendar label** under (d). It needs "Spring" from somewhere:
+
+- **A short label on the planned camp** ("Spring", "Fall", "High-performance"), typed once and copied every year.
+  _Recommended._
+- **Worked out from the camp's name,** by dropping the year and the words it shares with the program's group:
+  "2026 Spring Doublehanded Race Team" less "Doublehanded Race Team" is "Spring". It's guesswork, like the name parsing
+  #450 removed, and "2026 Summer High-performance programs" has no group to drop.
+- **The camp's full name:** "J Pod · Spring Doublehanded Race Team". Never wrong, but long in a calendar lane.
+
+The rule, with the label: the program, then the session's name when the program is in one camp ("Guppies · Week 3",
+"Adult Learn to Sail · Weekdays, May 12th – 28th"); else the camp's label when it has one session in that camp
+("J Pod · Spring"); else both ("K Pod · Fall · Tuesdays & Wednesdays").
+
 ### Side by side
 
-|                                          | (a) Terms, as is          | (b) Shared seasons                                   | (c) Session + option                           |
-| ---------------------------------------- | ------------------------- | ---------------------------------------------------- | ---------------------------------------------- |
-| "J Pod · Spring" on the calendar         | Yes, from the term        | Yes, from the session's season                       | Yes, from the session's name                   |
-| Same seasons in every Financial Plan     | No, each plan has its own | Yes                                                  | No, each plan's sessions                       |
-| Season in the catalog and on the website | No                        | Yes                                                  | Per camp only                                  |
-| Adult Learn to Sail split by season      | Plan only                 | Yes                                                  | Yes, three sessions in one camp                |
-| K Pod Fall dates in one place            | No, three sessions        | No, three sessions                                   | Yes                                            |
-| Clubspot link                            | One per session           | One per session                                      | Split between options and option-less sessions |
-| Copy from another year                   | Moves terms               | Nothing to move (lasting seasons)                    | Moves both levels                              |
-| Size of the change                       | One Sail Team PR          | A schema PR, a data move, engine, Sail Team, website | Most of #430 again                             |
+|                                            | (a) Terms, as is          | (b) Shared seasons                                   | (c) Session + option            | (d) Camps                                                     |
+| ------------------------------------------ | ------------------------- | ---------------------------------------------------- | ------------------------------- | ------------------------------------------------------------- |
+| "J Pod · Spring" on the calendar           | Yes, from the term        | Yes, from the session's season                       | Yes, from the session's name    | Yes, from the planned camp's label                            |
+| Same grouping in every Financial Plan      | No, each plan has its own | Yes                                                  | No, each plan's sessions        | Yes once linked: each planned camp links to one Clubspot camp |
+| Grouping in the catalog and on the website | No                        | Yes                                                  | Per camp only                   | Yes, the camp, as now                                         |
+| Adult Learn to Sail by season              | Plan only                 | Yes                                                  | Yes, three sessions in one camp | Only if its camp is split in Clubspot                         |
+| Spring, Summer, Fall across areas          | Yes, by term name         | Yes                                                  | By name only                    | No                                                            |
+| Bonus by period                            | By term                   | By season                                            | By term                         | By the bonus's own dates                                      |
+| Concepts                                   | Term, session             | Season, session                                      | Session, option                 | Camp, session                                                 |
+| Copy from another year                     | Moves terms               | Nothing to move (lasting seasons)                    | Moves both levels               | Nothing to move                                               |
+| Size of the change                         | One Sail Team PR          | A schema PR, a data move, engine, Sail Team, website | Most of #430 again              | A schema PR, a data move, engine, Sail Team                   |
 
-## 3. Recommendation
+## 4. Recommendation
 
-**(b), with lasting seasons on the session.** It puts the season where staff think it is, in one list every plan and
-the catalog share, and removes `plan_terms`, whose dates nothing uses and whose copies already disagree. It keeps
-model B's sessions, which match Clubspot one to one and have just shipped. (c) fixes only K Pod's three repeated
-dates, at the cost of redoing #430, and still leaves the season across camps without a home.
+**(d): group by camp, with no term or season.** It uses a grouping Clubspot, the catalog and the website already have,
+and removes a concept rather than adding one. Within each program area, 2026's terms were already its camps, apart
+from Learn to Sail, where the camp was set up for the whole year and the session names say when. The two things terms
+did that a camp can't are small: a bonus gets its own first and last day, and the calendar gets a short label for each
+planned camp. Sessions on a camp's edge, such as the Labor Day clinics, sit in the camp they're sold in, which is
+where their registrations already are.
 
-Until (b) lands, the calendar keeps showing "Mar 1": #430's comment says no stopgap label fix, and (a)'s label change
-would be thrown away by (b)'s.
+Choose **(b)** instead if staff want to read Spring, Summer or Fall across program areas, which nothing does today.
+(a) keeps two groupings that mostly say the same thing, and (c) redoes #430.
 
-## 4. Decisions for the maintainer
+Until this lands, the calendar keeps showing "Mar 1": #430's comment says no stopgap label fix.
 
-1. **Where does the season live?**
-   - (b) One shared `seasons` list that planned and catalog sessions point at, replacing `plan_terms`. _Recommended._
-   - (a) Keep `plan_terms` per Financial Plan; Sail Team's labels read the term. The catalog has no season.
+## 5. Decisions for the maintainer
+
+1. **What groups offerings within a year?**
+   - (d) The camp: planned camps in the plan, Clubspot camps in the catalog; no terms or seasons. _Recommended._
+   - (b) One shared list of seasons that planned and catalog sessions point at, replacing `plan_terms`.
+   - (a) Keep `plan_terms`; Sail Team's labels read the term.
    - (c) Split catalog sessions into season windows and options, as model A.
-2. **Is a season a lasting name, or one per year with dates?**
-   - Lasting: Spring, Summer, Fall, Winter, in order, with no year and no dates; the year is the plan's or the
-     session's. A copy from another year needs nothing new. _Recommended._
-   - Per year: Fall 2026 with first and last day. Someone makes each year's seasons, and a copy from another year
-     needs them first, so only a Catalog Writer could start one.
-3. **What's it called?**
-   - "Season", the word staff use. _Recommended._ It retires "term" from planning, which the 2026-11-14 vocabulary
-     decision chose for the Operations Plan's periods.
-   - "Term", as the Operations Plan says today.
-4. **What has the season: the session, or each offering?**
-   - The session; an offering's season is its session's. One edit per session, and K Pod's three Fall options can't
-     disagree. _Recommended._
-   - Each offering, as `term_id` is today. Allows two programs in one session to be in different seasons, which no 2026
-     session needs.
-5. **Must every session have a season?**
-   - Required for planned sessions in a Program Plan; optional in the catalog, so a Clubspot session no plan made
-     waits for staff, and clubspot-sync reports it. _Recommended._
-   - Required everywhere: whoever makes a catalog session must pick its season, including for a private lesson added
-     mid-season.
-   - Optional everywhere: a planned offering in no season is left out of the season P&L and season bonuses, as an
-     offering in no term is today.
-6. **How do frozen 2026 plans move from terms to seasons?**
-   - A Plan Admin turns each back into a draft, the migration fills seasons and drops terms, and each is frozen again,
-     as decision 9 of #430 did for the repoints. Their results are worked out again and should come out the same.
+2. **Where do planned camps live?**
+   - In each Program Plan, beside its planned sessions. No 2026 camp has programs from two program areas.
      _Recommended._
+   - In the Operations Plan, shared by every Program Plan, as terms are today.
+3. **Must a planned session in a Program Plan have a planned camp?**
+   - Yes, as the plan's sessions are what's sold in camps. _Recommended._
+   - No; one in no camp is reported in its own group, as an offering in no term is today.
+4. **Where does the calendar's "Spring" come from?**
+   - A short label on each planned camp ("Spring"), typed once and copied each year. _Recommended._
+   - Worked out from the camp's name.
+   - The camp's full name ("J Pod · Spring Doublehanded Race Team").
+5. **How does a bonus limited to part of the year say which part?**
+   - Its own first and last day; it counts each offering whose planned session starts in them. Gives the same bases as
+     today's terms, Boat charters included. _Recommended._
+   - A list of planned camps. Boat charters, in no camp, would drop out of the Fall bonus.
+   - No limit: a bonus is on the year. The Fall and Winter bonuses become one, and a loss in one lowers the other.
+6. **Adult Learn to Sail: one camp, or one per season?**
+   - One camp, as now; its session names say when. _Recommended._
+   - A Spring, a Summer and a Fall camp in Clubspot each year.
+7. **How does the calendar name an offering?**
+   - The program, then the session when the program is in one camp ("Guppies · Week 3"), else the camp's label when
+     it has one session there ("J Pod · Spring"), else both ("K Pod · Fall · Tuesdays & Wednesdays"). _Recommended._
+   - Always the program, the camp's label and the session: "J Pod · Spring · Mondays & Wednesdays". Longer, never
+     ambiguous.
+8. **How do the frozen 2026 plans move off terms?**
+   - A Plan Admin turns each back into a draft, the migration moves it, and each is frozen again, as decision 9 of
+     #430 did for the repoints. Totals come out the same. _Recommended._
    - A reviewed one-off migration changes the frozen rows in place, as `cyc0022` did once. Faster, but it breaks the
      "frozen never changes" rule again.
-7. **How does the calendar name an offering?**
-   - The program, then the season when it's the program's only session that season, else the season and the session:
-     "J Pod · Spring", "K Pod · Fall · Tue & Wed", and for camp weeks the session alone, "Guppies · Week 3". _Recommended._
-   - Always the program, season and session: "J Pod · Spring · Mondays & Wednesdays". Longer, never ambiguous.
+
+If the answer to 1 is (b) instead, three more decisions follow:
+
+- **Is a season a lasting name or one per year?** Lasting (Spring, Summer, Fall, Winter, in order, no dates), so a
+  copy from another year needs nothing new, _recommended_; or per year with dates, which a Catalog Writer makes first.
+- **What's it called?** "Season", the word staff use, _recommended_; or "term", as the Operations Plan says today.
+- **What has the season?** The session, so K Pod's three Fall options can't disagree, _recommended_; or each
+  offering, as `term_id` is today.
