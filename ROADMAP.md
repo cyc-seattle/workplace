@@ -24,14 +24,14 @@ The 2027 season sets the order. These come from CSC's 2027 strategic plan.
 
 The public website leaves Wix with the 2027 programs and prices. Its pages come from the platform's own data, and its forms reach tools CSC runs itself ([cyc-seattle/platform#150](https://github.com/cyc-seattle/platform/issues/150)). Everything below is P1. Backups ([cyc-seattle/platform#170](https://github.com/cyc-seattle/platform/issues/170)) aren't needed by then. The preview is at csc-website.web.app.
 
-1. ✅ Crew tracks volunteers and staff, and the site's Our Crew and Meet Our Crew come from it ([cyc-seattle/platform#263](https://github.com/cyc-seattle/platform/issues/263)). Splitting the coaches into doublehanded and singlehanded lists is left.
+1. ✅ Crew tracks volunteers and staff, and the site's Our Crew and Meet Our Crew come from it ([cyc-seattle/platform#263](https://github.com/cyc-seattle/platform/issues/263)). 🚧 Each crew member is put on the lists and pages they show on, which splits the coaches into doublehanded and singlehanded ([cyc-seattle/platform#464](https://github.com/cyc-seattle/platform/issues/464)).
 2. ✅ Program pages keep the site's structure and link to one catalog of offerings, with three team categories ([cyc-seattle/platform#332](https://github.com/cyc-seattle/platform/issues/332)).
 3. 🚧 Dates, prices, ages, spots and Register come from the catalog and Clubspot ([cyc-seattle/platform#333](https://github.com/cyc-seattle/platform/issues/333)). The 2027 offerings go in after the Dec 15 vote, then the Clubspot camps are made from them.
 4. 🚧 FreeScout runs in prod as the shared inbox ([cyc-seattle/platform#182](https://github.com/cyc-seattle/platform/issues/182)). Left: the inbox@ user, buying its modules, and connecting info@.
 5. 🚧 Listmonk runs on the platform for the newsletter ([cyc-seattle/platform#180](https://github.com/cyc-seattle/platform/issues/180)). Left: the AWS account and SES, the DNS move, and importing Mailchimp's list.
 6. ✅ The contact form emails info@, and the newsletter form signs up to Listmonk ([cyc-seattle/csc-website#9](https://github.com/cyc-seattle/csc-website/issues/9)). They work on the public domain once DNS moves.
 7. 📋 DNS in Cloud DNS with Google DKIM ([cyc-seattle/platform#210](https://github.com/cyc-seattle/platform/issues/210)), then the domain moves to the new site and Wix is cancelled ([cyc-seattle/platform#211](https://github.com/cyc-seattle/platform/issues/211)).
-8. ✅ The site publishes on each content change ([cyc-seattle/csc-website#8](https://github.com/cyc-seattle/csc-website/issues/8)). 📋 The Google Analytics tag ([cyc-seattle/csc-website#10](https://github.com/cyc-seattle/csc-website/issues/10)).
+8. ✅ The site publishes on each content change ([cyc-seattle/csc-website#8](https://github.com/cyc-seattle/csc-website/issues/8)). 🚧 The Google Analytics tag ([cyc-seattle/csc-website#10](https://github.com/cyc-seattle/csc-website/issues/10)).
 9. ✅ One consistent design on every page, with new schedule views for camps and race teams ([cyc-seattle/csc-website#18](https://github.com/cyc-seattle/csc-website/issues/18)). Picking it round by round from previews.
 10. ✅ Plans link to the catalog, and the approved 2027 plan reaches it through a sync from Sail Team, with each offering's schedule and activities ([cyc-seattle/platform#395](https://github.com/cyc-seattle/platform/issues/395)). Plan keys go away.
 11. ✅ Program groups and race teams in the catalog, with program pages on programs and groups and short addresses like /summer-camps ([cyc-seattle/platform#404](https://github.com/cyc-seattle/platform/issues/404)). Sail Team gets a Race Team feature with Roster as one page. 📋 Managing groups and race teams in Sail Team ([cyc-seattle/sail-team#150](https://github.com/cyc-seattle/sail-team/issues/150), P3).
@@ -86,7 +86,7 @@ The public website leaves Wix with the 2027 programs and prices. Its pages come 
 ### Boats and facilities
 
 - 📋 A register of CSC's boats, charters, damage, and storage, with each program charged for what it uses ([cyc-seattle/platform#126](https://github.com/cyc-seattle/platform/issues/126)).
-- 📋 Edit lists in place in Sail Team, like a spreadsheet, with one Save; Inventory first ([cyc-seattle/sail-team#158](https://github.com/cyc-seattle/sail-team/issues/158), P2).
+- 🚧 Edit lists in place in Sail Team, like a spreadsheet, with one Save ([cyc-seattle/sail-team#158](https://github.com/cyc-seattle/sail-team/issues/158), P2). ✅ Inventory's assets ([cyc-seattle/sail-team#159](https://github.com/cyc-seattle/sail-team/pull/159)).
 
 ### Calendar and directory
 
@@ -99,6 +99,7 @@ The public website leaves Wix with the 2027 programs and prices. Its pages come 
 - ✅ gsuite-sync keeps class and program Google Groups up to date from the CRM.
 - 🚧 Public website off Wix, built from Directus ([cyc-seattle/platform#150](https://github.com/cyc-seattle/platform/issues/150), [cyc-seattle/platform#210](https://github.com/cyc-seattle/platform/issues/210), [cyc-seattle/platform#211](https://github.com/cyc-seattle/platform/issues/211), [cyc-seattle/csc-website#8](https://github.com/cyc-seattle/csc-website/issues/8), [cyc-seattle/csc-website#9](https://github.com/cyc-seattle/csc-website/issues/9)). See [Website launch, Dec 23](#website-launch-dec-23).
 - 📋 Program pages link to the catalog programs they cover ([cyc-seattle/platform#332](https://github.com/cyc-seattle/platform/issues/332), P1), with dates, prices and Register from Clubspot ([cyc-seattle/platform#333](https://github.com/cyc-seattle/platform/issues/333), P1).
+- 📋 A privacy page: analytics cookies and what the forms collect ([cyc-seattle/csc-website#50](https://github.com/cyc-seattle/csc-website/issues/50), P3).
 - 📋 A calendar of every practice, class and camp, from the catalog's activities ([cyc-seattle/csc-website#19](https://github.com/cyc-seattle/csc-website/issues/19), P3). ✅ A public calendar page filtered by program, with Google Calendar and iCal feeds, and regional calendars imported nightly. 📋 Sail Team calendar pages for families and staff ([cyc-seattle/platform#124](https://github.com/cyc-seattle/platform/issues/124)).
 - 🚧 Catalog sessions, one to one with Clubspot's, and activity blocks in the catalog ([cyc-seattle/platform#430](https://github.com/cyc-seattle/platform/issues/430)).
 - 📋 Terms on every offering, in the plan and the catalog ("2026 Spring", or "2026" for the year) ([cyc-seattle/platform#457](https://github.com/cyc-seattle/platform/issues/457)).
