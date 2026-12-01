@@ -16,50 +16,40 @@ Read on 2026-11-30: platform `main` at `84cc17ca`
 [2026-11-30-plan-vs-catalog.md](2026-11-30-plan-vs-catalog.md); and prod's terms, planned and catalog offerings and
 sessions, program groups and Clubspot camps, read through Directus. Nothing was written to prod.
 
-**Status:** decided by the maintainer on 2026-11-30, after three earlier drafts of this note
-([section 4](#4-considered)):
+**Status:** decided by the maintainer on 2026-11-30, after four drafts of this note ([section 4](#4-considered)), and
+recorded on [cyc-seattle/platform#430](https://github.com/cyc-seattle/platform/issues/430). Nothing is left open here ([section 5](#5-decisions)).
 
 > "Let's keep 'Term' as a named date range, used as an optional grouping of offerings. They should be setup in a
-> year's operations plan, synced to the catalog. When set, they help create the full name of a camp or offering (eg
-> '2026 Spring Doublehanded Race Team' or '2026 Spring J Pod'), when not set, the year suffices ('2026 Adult Learn to
-> Sail')."
+> year's operations plan, synced to the catalog."
 
-Then, amended: "it might be simpler if terms be named with the year '2026 Spring' and required, thus a full year term
-would just be '2026'." And on the per-program seasons of the previous draft: "I still don't like season being this
-thing that is different per program - that doesn't match a calendar at all."
-
-So:
-
-- A **term** is a named date range in a year's Operations Plan, such as "2026 Spring", Mar 1 – Jun 30. Its name
-  includes its year. A term for the whole year is named just "2026".
-- **Every offering is in exactly one term,** planned and catalog alike.
-- **Sync from plan makes catalog terms** from the plan's, as it makes sessions and offerings.
-- **Full names are put together:** an offering's is its term's name and its program's ("2026 Spring J Pod", "2026
-  Adult Learn to Sail"); a Clubspot camp's is its term's name and its programs' group ("2026 Spring Doublehanded Race
-  Team").
-- The same terms hold for every program, as a calendar does.
+Then: "it might be simpler if terms be named with the year '2026 Spring' and required, thus a full year term would
+just be '2026'", and finally: "the data model should be a term has a (possibly empty) name without the year." On the
+per-program seasons of an earlier draft: "I still don't like season being this thing that is different per program -
+that doesn't match a calendar at all."
 
 ## The answer in short
 
-- Terms stay where they are, in each Financial Plan's Operations Plan, and get the year in their names. Today's
-  "Spring" becomes "2026 Spring", and Merchandise, the only 2026 offering in no term, goes in a new "2026" term.
-- The catalog gets `terms` (name, first and last day) and a required `offerings.term_id`. Sync from plan makes them.
-- Labels drop the year the page already shows: "J Pod · Spring", "K Pod · Fall · Tuesdays & Wednesdays", "Guppies
-  Sailing · Week 3" (recommended; [section 5](#5-still-open)).
-- Bonuses keep working by term, unchanged: Boat charters' September is in "2026 Fall", so it's in the Fall bonus.
-- `sessions.clubspot_camp_id`, from [cyc-seattle/platform#452](https://github.com/cyc-seattle/platform/pull/452),
-  stays: it's the Clubspot camp a session is really sold in.
-- Assembled camp names match five of 2026's eleven Clubspot camps as program groups stand. The singlehanded camps,
-  the summer camps and the high-performance camp need program group changes or a rule
-  ([Camp names](#camp-names)).
-- A draft issue for building it is at the end ([section 6](#6-draft-issue)).
+- **A term is a year, an optional name, and a first and last day,** set in a year's Operations Plan. It's shown as
+  "2026 Spring", or "2026" for the term with no name, which covers the whole year. Winter, Dec 2026 – Feb 2027, is
+  "2026 Winter".
+- **Every offering is in exactly one term,** planned and catalog alike. Merchandise, and Adult Learn to Sail's 2026
+  runs, go in "2026".
+- **Sync from plan makes catalog terms** from the plan's, before sessions and offerings.
+- **Full names and labels are put together** from the term and the program: "2026 Spring J Pod" in full, "J Pod ·
+  Spring" where the year is already on the page.
+- **Bonuses by term keep working:** Boat charters' September is in "2026 Fall", so it's in the Performance Director's
+  Fall bonus.
+- **`sessions.clubspot_camp_id`** from [cyc-seattle/platform#452](https://github.com/cyc-seattle/platform/pull/452)
+  stays, as the camp a session is really sold in. How camps are named, and which offerings share one, is decided with
+  Sync to Clubspot ([cyc-seattle/platform#453](https://github.com/cyc-seattle/platform/issues/453)), not here.
+- A draft issue for building it is in [section 6](#6-draft-issue).
 
 ## Why the calendar says "Mar 1"
 
 Sail Team names a plan offering by what tells it apart from the program's others (`numberedOfferings` in
 `src/model/reports.ts`): its planned session's name if no two share one, else its old name's leftover words, else its
 first day. J Pod's two planned sessions in "2026 re-planned for Fall" are both "Mondays & Wednesdays", the names of
-its Spring and Fall Clubspot sessions. The old name fallback is gone with #450, so the label falls to the first day:
+its Spring and Fall Clubspot sessions. The old name fallback is gone with [cyc-seattle/platform#450](https://github.com/cyc-seattle/platform/pull/450), so the label falls to the first day:
 Mar 1 and Sep 1. L Pod is the same ("Tuesdays & Thursdays" twice). Each of those offerings is in a term, Spring or
 Fall, but the label doesn't look at it.
 
@@ -120,267 +110,219 @@ No 2026 camp has programs from two program areas.
 
 ## 3. Terms
 
+### A term
+
+A term is a **year**, an optional **name** without the year, and a **first and last day**:
+
+| Shown as      | Year | Name   | First and last day         |
+| ------------- | ---- | ------ | -------------------------- |
+| "2026 Spring" | 2026 | Spring | Mar 1 – Jun 30, 2026       |
+| "2026 Fall"   | 2026 | Fall   | Sep 1 – Nov 30, 2026       |
+| "2026 Winter" | 2026 | Winter | Dec 1, 2026 – Feb 28, 2027 |
+| "2026"        | 2026 | none   | Jan 1 – Dec 31, 2026       |
+
+- Terms are the same for every program, as a calendar is.
+- A year has at most one term with no name, the year term, and each name once.
+- The dates don't limit which offerings a term holds, and the year term overlaps the others by design. The engine
+  sorts terms by first day, and warns about a planned session that starts outside its offering's term, except in the
+  year term.
+
 ### In the plan
 
-`plan_terms` stays in each Financial Plan's Operations Plan, as now, with three changes:
+`plan_terms` stays in each Financial Plan's Operations Plan, as now:
 
-- **The name includes the year:** "2026 Spring", "2026 Fall", "2026-2027 Winter", or "2026" for the whole year. Each
-  name is used once in an Operations Plan.
-- **`term_id`** (new): M2O catalog `terms`, nullable, the catalog term it became, written back by Sync from plan.
-- **Every plan offering has a term:** `plan_offerings.term_id` becomes required, in Program Plans and the Operations
-  Plan alike. Merchandise ("All year") goes in "2026".
+- `name` becomes optional and never holds the year. Today's names, "Spring", "Summer", "Fall", "Winter", already fit.
+  The year is the Financial Plan's.
+- `term_id` (new): M2O catalog `terms`, nullable, the catalog term it became, written back by Sync from plan.
+- `plan_offerings.term_id` becomes required, in Program Plans and the Operations Plan alike.
 
-A term's first and last day stay. The engine sorts by them, the year term "2026" first. They don't limit which
-offerings a term holds, and "2026" overlaps every other term by design. A warning for a planned session that starts
-outside its term's dates is decision 6.
+Each Financial Plan keeps its own copy, so two drafts can try different terms. A plan term finds its catalog term by
+year and name: "Fall" in any of 2026's Financial Plans is the catalog's "2026 Fall". Only the plan in force is synced,
+so its dates are the catalog's.
 
-**Each Financial Plan keeps its own copy,** since every Financial Plan has its own Operations Plan, and two drafts can
-try different terms. Since term names now carry the year, a plan term finds its catalog term by name: "2026 Fall" in
-any of 2026's Financial Plans is the catalog's "2026 Fall". Only the plan in force is synced, so its dates are the
-catalog's.
-
-**The 2026 Financial Plans whose Fall differs** are the two archived drafts, "2026 Financial Plan (draft, re-created
-Nov 10)" and "2026 with the conflicts caught (old, archived)": Fall ends Nov 22 there and Nov 30 in every live plan
-(they also start Spring on Mar 9 and run Summer Jun 6 – Aug 28). Sync from plan never reads an archived draft, so they
-only get renamed with the rest, and keep their dates.
+The two 2026 Financial Plans whose Fall ends Nov 22, not Nov 30, are archived drafts: "2026 Financial Plan (draft,
+re-created Nov 10)" and "2026 with the conflicts caught (old, archived)". Sync from plan never reads them, so they
+keep their dates.
 
 ### In the catalog
 
-**`terms`** (new, `schemas/core.yaml`):
+`terms` (new, `schemas/core.yaml`):
 
-| Field         | Type                     | Note                   |
-| ------------- | ------------------------ | ---------------------- |
-| `id`          | uuid                     |                        |
-| `name`        | string, required, unique | "2026 Spring", "2026"  |
-| `starts_on`   | date, required           | From the plan in force |
-| `ends_on`     | date, required           |                        |
-| `offerings`   | O2M alias                |                        |
-| `archived_at` | timestamp                | Soft delete            |
+| Field         | Type              | Note                              |
+| ------------- | ----------------- | --------------------------------- |
+| `id`          | uuid              |                                   |
+| `year`        | integer, required | 2026                              |
+| `name`        | string, optional  | "Spring"; empty for the year term |
+| `starts_on`   | date, required    | From the plan in force            |
+| `ends_on`     | date, required    |                                   |
+| `offerings`   | O2M alias         |                                   |
+| `archived_at` | timestamp         | Soft delete                       |
 
-- **`offerings.term_id`**: M2O `terms`, required once backfilled, restrict delete.
-- It's on the offering, not the session, as the maintainer put it: a session's offerings normally share a term, but
-  nothing needs them to.
-- The table is `terms`; Crew's `crew_terms` (who holds a position, and when) is unrelated and keeps its name.
+- `offerings.term_id`: M2O `terms`, required once backfilled, restrict delete. It's on the offering, not the session.
+- Directus can't make year and name unique together, so a catalog rule refuses a second term with the same year and
+  name, as other catalog rules do.
+- The table is `terms`. Crew's `crew_terms` (who holds a position, and when) is unrelated and keeps its name.
 
 ### Sync from plan
 
-Still a reviewed difference, refused on a draft, applied by a Catalog Writer
-([docs/planning-schema.md](https://github.com/cyc-seattle/platform/blob/main/docs/planning-schema.md), "The
-plan-to-catalog sync"):
+Still a reviewed difference, refused on a draft, applied by a Catalog Writer:
 
-1. **Terms first.** A plan term whose name the catalog lacks is a make, with its dates. One the catalog has with other
-   dates shows the dates as a change. Applying writes the catalog term's id back to the plan term of that name in
-   every Financial Plan for the year, as it does for sessions; the frozen-plans rules allow that one field, as they
-   allow `session_id` and `offering_id`.
+1. **Terms first.** A plan term the catalog lacks, by year and name, is a make, with its dates. One the catalog has
+   with other dates shows the dates as a change. Applying writes the catalog term's id back to the plan term with that
+   name in every Financial Plan for the year, which the frozen-plans rules allow as they allow `session_id` and
+   `offering_id`.
 2. **Sessions**, as now.
 3. **Offerings**, as now, plus the term: an offering made takes its plan offering's term's catalog term, and an
    offering whose term differs shows it as a change.
 
-Offerings are made only by Sync from plan now (Sail Team doesn't edit offerings, per #430's step 9), so every new
+Offerings are only made by Sync from plan now (Sail Team doesn't edit offerings, per [cyc-seattle/platform#430](https://github.com/cyc-seattle/platform/issues/430)'s step 9), so every new
 catalog offering has a term.
 
-### `sessions.clubspot_camp_id`
+### Names and labels
 
-It stays as [cyc-seattle/platform#452](https://github.com/cyc-seattle/platform/pull/452) made it: the Clubspot camp a
-session is really sold in, taken from its Clubspot session (`catalog-rules.cjs`), or picked when Sync from plan makes
-the session. A term doesn't replace it. A term is a range of dates, the same for every program, and a camp is a
-registration page, which Clubspot groups however staff set it up. When Sync to Clubspot
-([cyc-seattle/platform#453](https://github.com/cyc-seattle/platform/issues/453)) makes a camp, it writes it here.
+**A full name** is the term, the program, and the session where the program has more than one offering in that term:
 
-### Names
-
-**An offering's full name** is its term's name and its program's name: "2026 Spring J Pod", "2026 Fall Opti Race
-Team", "2026 Adult Learn to Sail", "2026 Merchandise". Where a program has several offerings in one term, the session
-follows: "2026 Fall K Pod · Tuesdays & Wednesdays", "2026 Summer Guppies Sailing · Week 3".
-
-**Labels** in the planning calendar, reports and Catalog → Offerings, where the year is already on the page (the
-recommendation in decision 1):
-
-| Offering                       | Full name                                            | Label                                           |
+| Offering                       | Full name                                            | Label, where the year is on the page            |
 | ------------------------------ | ---------------------------------------------------- | ----------------------------------------------- |
 | J Pod, Spring                  | 2026 Spring J Pod                                    | J Pod · Spring                                  |
 | J Pod, Fall                    | 2026 Fall J Pod                                      | J Pod · Fall                                    |
-| K Pod's three Fall day options | 2026 Fall K Pod · Tuesdays & Wednesdays …            | K Pod · Fall · Tuesdays & Wednesdays, and so on |
+| K Pod's three Fall day options | 2026 Fall K Pod · Tuesdays & Wednesdays, and so on   | K Pod · Fall · Tuesdays & Wednesdays            |
 | Guppies Sailing, Week 3        | 2026 Summer Guppies Sailing · Week 3                 | Guppies Sailing · Week 3                        |
 | Adult Learn to Sail, one run   | 2026 Adult Learn to Sail · Weekdays, May 12th - 28th | Adult Learn to Sail · Weekdays, May 12th - 28th |
-| Opti Race Team, Winter         | 2026-2027 Winter Opti Race Team                      | Opti Race Team · Winter                         |
+| Opti Race Team, Winter         | 2026 Winter Opti Race Team                           | Opti Race Team · Winter                         |
+| Merchandise                    | 2026 Merchandise                                     | Merchandise                                     |
 
-The rule: the program; then the term, less the plan's year, unless it's the year term or every one of the program's
-offerings is in it; then the session, if the program has more than one offering in that term.
+**A label** drops the year, and drops the term's name when it has none or when every one of the program's offerings
+that year is in it (Guppies Sailing is all Summer). Labels are used in the planning calendar, plan reports, and
+Catalog → Offerings. Full names are used where no year is on the page, such as the engine's warnings and Sync from
+plan's review.
 
-### Camp names
+### What stays out of this work
 
-**A Clubspot camp's full name** is its term's name and the group its programs share. Sync to Clubspot names a camp
-it makes this way. Against 2026's eleven live Clubspot camps, as program groups stand today (terms as the plans in
-force have them, renamed):
-
-| Clubspot camp today                   | Term                                                 | Its programs' groups                                                                                           | Put together                       | Same?                                   |
-| ------------------------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ---------------------------------- | --------------------------------------- |
-| 2026 Spring Doublehanded Race Team    | 2026 Spring                                          | J, K and L Pod, all in Doublehanded Race Team                                                                  | 2026 Spring Doublehanded Race Team | Yes                                     |
-| 2026 Fall Doublehanded Race Team      | 2026 Fall                                            | The same                                                                                                       | 2026 Fall Doublehanded Race Team   | Yes                                     |
-| 2026 Summer 420 Race Team             | 2026 Summer                                          | 420 Race Team                                                                                                  | 2026 Summer 420 Race Team          | Yes                                     |
-| 2026 Adult Learn to Sail              | 2026, if its runs move to the year term              | One program, in Adult Sailing Classes                                                                          | 2026 Adult Learn to Sail           | Yes, by the program's name (decision 2) |
-| 2026 Open Boating                     | 2026                                                 | One program, in no group                                                                                       | 2026 Open Boating                  | Yes, by the program's name              |
-| 2026 Spring Singlehanded Race Teams   | 2026 Spring                                          | Opti Race Team and ILCA Race Team, which share only Junior Race Teams (which holds Doublehanded Race Team too) | 2026 Spring Junior Race Teams      | No                                      |
-| 2026 Summer Singlehanded Race Teams   | 2026 Summer                                          | Opti and ILCA Race Teams; Regatta Support is in no group                                                       | None shared                        | No                                      |
-| 2026 Fall Singlehanded Race Teams     | 2026 Fall                                            | Opti and ILCA Race Teams; Regatta Support and Singlehanded Private Lessons are in no group                     | None shared                        | No                                      |
-| 2027 Winter Singlehanded Race Teams   | 2026-2027 Winter                                     | As Fall                                                                                                        | None shared                        | No, and the year differs                |
-| 2026 Summer Sailing Camps             | 2026 Summer                                          | Guppies, Youth Sailing and Teen Sailing, all in Summer Camps                                                   | 2026 Summer Summer Camps           | No                                      |
-| 2026 Summer High-performance programs | 2026 Summer, and 2026 Fall for the Labor Day clinics | Performance Clinics; ILCA Advanced, Regatta Support and private lessons in no group                            | None shared, and two terms         | No                                      |
-
-Five of eleven. What it would take for the rest (decision 3):
-
-- **Singlehanded:** a new group, Singlehanded Race Teams, under Junior Race Teams, holding Opti Race Team, ILCA Race
-  Team, Regatta Support and Singlehanded Private Lessons. That gives "2026 Spring Singlehanded Race Teams" and the
-  Summer, Fall and Winter ones.
-- **High-performance:** a new group, High-performance Programs, holding Performance Clinics and ILCA Advanced. A
-  program is in one group at most, so Regatta Support and private lessons can't be in both, and the WIND Regatta and
-  June private lessons would be sold in the Summer Singlehanded camp instead. The Labor Day clinics go in "2026
-  Summer" with the rest of the camp.
-- **Summer camps:** "2026 Summer Summer Camps" repeats the term. Either a camp name skips a word its term already
-  says ("2026 Summer Camps"), or the group is renamed Sailing Camps ("2026 Summer Sailing Camps"), which also renames
-  the website's home page card.
-
-Which offerings go in one camp is Sync to Clubspot's to scope (#453). The name rule only works if a camp holds one
-term and one group, so it implies Sync to Clubspot makes one camp per term and group (decision 4).
-
-### The website
-
-No change needed. It groups a program's dates by Clubspot camp and heads each with the camp's name
-(`programDates` in `src/lib/model.ts`), and camps Sync to Clubspot makes carry the assembled names. It can read
-`terms` later, for example to show "2026 Spring" before a camp exists, but nothing asks for that yet.
+- **Clubspot camps.** `sessions.clubspot_camp_id` stays as [cyc-seattle/platform#452](https://github.com/cyc-seattle/platform/pull/452) made it: the camp a session is really sold in, from
+  its Clubspot session, or picked when Sync from plan makes the session. A term doesn't replace it. How Sync to
+  Clubspot ([cyc-seattle/platform#453](https://github.com/cyc-seattle/platform/issues/453)) names a camp, and which
+  offerings share one, is decided there. A term's name was found to make most camps' names only with program group
+  changes, which the maintainer declined.
+- **Program groups** don't change.
+- **The website** doesn't change. It groups a program's dates by Clubspot camp, as now.
 
 ### Sail Team
 
-- **Plans:** reports group by term as now, with no "No term" group. The calendar labels as above. The Operations
-  Plan's Terms list shows the year in each name.
+- **Plans:** reports group by term as now, shown "Spring" and the like, with no "No term" group. The calendar uses the
+  labels above. The Operations Plan's terms show a year term with no name.
 - **Catalog → Offerings:** a Term column, and Group by Term beside Camp, Program and Session.
 - **Sync from plan's review** shows term makes and changes first.
 
 ### Bonuses
 
 Unchanged. A bonus by term is worked out on that term's net alone. The Performance Director's Fall bonus, in "2026
-with winter programming", "2026 re-planned for Fall - with bonus" and the 2027 draft, names "2026 Fall" (renamed from
-"Fall"). Its products include Boat charters, whose September is in the Operations Plan in "2026 Fall", so it counts,
-as it does today. A bonus with no term still pays on the whole year. One limited to the year term "2026" counts only
-the offerings in that term, such as Merchandise, not the whole year.
+with winter programming", "2026 re-planned for Fall - with bonus" and the 2027 draft, names "Fall". Its products
+include Boat charters, whose September is in the Operations Plan in "2026 Fall", so it counts, as it does today. A
+bonus with no term still pays on the whole year; one limited to the year term counts only the offerings in it, such as
+Merchandise.
 
 ### A copy from another year
 
-`copyParent` copies the terms, and `moveDates` moves their dates by whole years, as now. Two additions: each year in
-a term's name moves too ("2026 Spring" → "2027 Spring", "2026-2027 Winter" → "2027-2028 Winter", "2026" → "2027"),
-and `term_id` is cleared, so Sync from plan makes next year's catalog terms. A copy for the same year keeps it. It
-still makes no catalog rows.
+As now: `copyParent` copies the terms, and `moveDates` moves their dates by whole years. A term's year is the new
+Financial Plan's, and its name doesn't change, so "2026 Spring" becomes "2027 Spring" with nothing renamed. `term_id`
+is cleared, so Sync from plan makes next year's catalog terms; a copy for the same year keeps it. It still makes no
+catalog rows.
 
 ### Frozen 2026 plans
 
 "2026 as originally planned" and "2026 re-planned for Fall" already have terms, and every offering but Merchandise is
-in one. They need their terms renamed with the year, a "2026" term, and Merchandise put in it. Those are changes a
-frozen plan refuses, so a Plan Admin turns each back into a draft, the migration changes it, and it's frozen again
-([cyc-seattle/platform#415](https://github.com/cyc-seattle/platform/issues/415), decision 7). Totals come out the
-same; only the names on their result rows change. Writing `term_id` back afterwards needs no unfreezing.
+in one. Each needs a year term, with Merchandise and Adult Learn to Sail's runs moved into it. A frozen plan refuses
+that, so a Plan Admin turns each back into a draft, the migration changes it, and it's frozen again
+([cyc-seattle/platform#415](https://github.com/cyc-seattle/platform/issues/415)). Totals come out the same; Learn to
+Sail's P&L by term changes, since its runs are no longer split across Spring, Summer and Fall. Writing `term_id` back
+afterwards needs no unfreezing.
 
 ### Migration, in dependency order
 
-1. **Schema:** add catalog `terms`, nullable `offerings.term_id`, and `plan_terms.term_id`.
-2. **Plans:** in every Financial Plan, put the year in each term's name, add a year term where an offering has none,
-   and put those offerings in it. Frozen plans are turned back into drafts for it and frozen again.
-3. **Catalog backfill:** one catalog term per term of each year's plan in force, with its dates, and each catalog
-   offering's term from the plan offering that links to it. Offerings no plan links, such as 2024 and 2025's, get
-   their year's term ("2024", "2025") from a reviewed list.
-4. **Readers and writers:** Sync from plan, the copy, the engine's naming, Sail Team's labels, reports and Catalog →
-   Offerings, the Data Studio views and policies.
+1. **Schema:** catalog `terms` (year, optional name, dates), nullable `offerings.term_id`, `plan_terms.term_id`, and
+   `plan_terms.name` optional.
+2. **Plans:** add a year term (Jan 1 – Dec 31) to every Financial Plan's Operations Plan that lacks one, and move into
+   it each offering in no term (Merchandise) and, in 2026's Financial Plans, Adult Learn to Sail's offerings. Frozen
+   plans are turned back into drafts for it and frozen again.
+3. **Catalog backfill:** a catalog term for each term of each year's plan in force, with its dates, and each catalog
+   offering's term from the plan offering that links to it. Offerings no plan links, such as 2024 and 2025's, go in
+   their year's term ("2024", "2025").
+4. **Readers and writers:** Sync from plan, the copy, the engine's warning and naming, Sail Team's labels, reports and
+   Catalog → Offerings, the Data Studio views and policies.
 5. **Required:** make `plan_offerings.term_id` and `offerings.term_id` required. The published package's types change,
    so it's a breaking release.
 
 ## 4. Considered
 
-- **(a) Keep `plan_terms` as they were, labels from the term.** The decided model is (a) plus catalog terms, the year
-  in the name, and a required term.
-- **(b) One shared list of seasons, no dates or year (Spring, Summer, Fall, Winter).** Replaced by terms with dates and
-  the year in the name.
-- **(c) Split sessions into a season window and options (model A).** Fixed only K Pod's repeated Fall dates, and
-  redid #430.
-- **(d) Camps, then seasons per program area:** planned camps, or seasons that are each one Clubspot camp. Sync from
-  plan runs before the camp exists, adults don't go to camps, and a season that differs per program "doesn't match a
-  calendar at all."
+- **Keep `plan_terms` as they were, labels from the term.** The decided model is this plus catalog terms, a year term
+  and a required term.
+- **One shared list of seasons, with no dates or year.** Replaced by terms with dates and a year.
+- **Split sessions into a season window and options (model A).** Fixed only K Pod's repeated Fall dates, and redid
+  [cyc-seattle/platform#430](https://github.com/cyc-seattle/platform/issues/430).
+- **Camps, then seasons per program area,** each one Clubspot camp. Sync from plan runs before a camp exists, adults
+  don't go to camps, and a season that differs per program "doesn't match a calendar at all."
+- **The year in a term's name** ("2026 Spring" typed as the name). The year is its own field instead, so copies
+  rename nothing.
+- **Camp names put together from the term and a program group.** Right for 5 of 2026's 11 camps without new program
+  groups; moved to [cyc-seattle/platform#453](https://github.com/cyc-seattle/platform/issues/453).
 
-## 5. Still open
+## 5. Decisions
 
-1. **Do labels drop the year?**
-   - Yes, where the page already shows it: "J Pod · Spring"; a year term and a term all of a program's offerings share
-     are left out: "Guppies Sailing · Week 3". _Recommended._
-   - No, always the term's full name: "J Pod · 2026 Spring", "Guppies Sailing · 2026 Summer · Week 3".
-2. **A camp with one program: its name from the program or its group?**
-   - The program: "2026 Adult Learn to Sail", "2026 Open Boating", as the maintainer's example. _Recommended._
-   - Always the group: "2026 Adult Sailing Classes".
-3. **How do the singlehanded, high-performance and summer camps get names that read right?**
-   - Change program groups: add Singlehanded Race Teams and High-performance Programs, and have a camp name skip a word
-     its term already says ("2026 Summer Camps"). _Recommended._ Regatta Support and private lessons then sell in the
-     Singlehanded camps only.
-   - The same groups, but rename Summer Camps to Sailing Camps ("2026 Summer Sailing Camps"), which renames the
-     website's home page card.
-   - Accept the names as they come out ("2026 Spring Junior Race Teams").
-4. **Which offerings share a Clubspot camp when Sync to Clubspot makes one?**
-   - One camp per term and program group, so the name rule always has one term and one group. _Recommended_, to scope
-     in #453.
-   - Staff pick each session's camp, as Sync from plan asks today, and the name rule names only camps that fit.
-5. **What's the Winter term called?**
-   - "2026-2027 Winter": the plan's year first, both years for families. Copies move both. _Recommended._
-   - "2026 Winter", the plan's year, so the camp is "2026 Winter Singlehanded Race Teams" for Dec 2026 – Feb 2027.
-   - "2027 Winter", as Clubspot's camp is named, in the 2026 plan.
-6. **Should the engine warn about a planned session outside its term's dates?**
-   - Yes, a warning, as for an activity on a closed day; the year term never warns. _Recommended._
-   - No; a term's dates only sort.
-7. **How do the frozen 2026 plans change?**
-   - A Plan Admin turns each back into a draft, the migration changes it, and each is frozen again, as decision 9 of
-     #430 did for the repoints. Totals come out the same. _Recommended._
-   - A reviewed one-off migration changes the frozen rows in place, as `cyc0022` did once. Faster, but it breaks the
-     "frozen never changes" rule again.
-8. **Adult Learn to Sail's term:** its 2026 runs are in "2026 Spring", "2026 Summer" and "2026 Fall" today.
-   - Move them to the year term "2026", so its camp is "2026 Adult Learn to Sail" as the maintainer's example, and its
-     P&L isn't split by term. _Recommended._
-   - Keep them in the three terms; its camp then holds three terms, and the name rule can't name it.
+All answered by the maintainer on 2026-11-30, and recorded on [cyc-seattle/platform#430](https://github.com/cyc-seattle/platform/issues/430):
+
+1. Labels drop the year: "J Pod · Spring". A term is a year, an optional name without the year, and a first and last
+   day, shown "2026 Spring" or "2026".
+2. Camp names, and which offerings share a camp, are decided with Sync to Clubspot ([cyc-seattle/platform#453](https://github.com/cyc-seattle/platform/issues/453)), not here.
+3. Program groups don't change.
+4. (With 2.)
+5. Dec 2026 – Feb 2027 is "2026 Winter".
+6. The engine warns about a planned session outside its term's dates, never for the year term.
+7. Frozen plans are turned back into drafts, migrated, and frozen again.
+8. Adult Learn to Sail's 2026 runs move to the year term, "2026".
 
 ## 6. Draft issue
 
-Written with section 5's recommendations. For cyc-seattle/platform, with sail-team PRs alongside.
+For cyc-seattle/platform, with sail-team PRs alongside.
 
 **Title:** Terms on every offering, in the plan and the catalog
 
 ```markdown
-Part of [cyc-seattle/platform#430](https://github.com/cyc-seattle/platform/issues/430). Research:
-`research/2026-11-30-seasons-sessions-options.md` in the workplace repo.
+Part of [cyc-seattle/platform#430](https://github.com/cyc-seattle/platform/issues/430).
 
 The planning calendar shows J Pod's 2026 offerings as "Mar 1" and "Sep 1": its Spring and Fall sessions are both
 "Mondays & Wednesdays", and offerings lost the names that said "Spring" in
-[cyc-seattle/platform#450](https://github.com/cyc-seattle/platform/pull/450). Terms fix it, and give camps and
-offerings their full names.
+[cyc-seattle/platform#450](https://github.com/cyc-seattle/platform/pull/450). Putting every offering in a term fixes
+it.
 
 ## What a term is
 
-A term is a named date range in a year's Operations Plan, such as "2026 Spring", Mar 1 – Jun 30. Its name includes
-its year. A term for the whole year is called "2026". Every offering is in exactly one term, in the plan and in the
-catalog. Terms are the same for every program.
+A term is a year, an optional name without the year, and a first and last day, set in the year's Operations Plan. It
+reads "2026 Spring", or "2026" for the term with no name, which covers the whole year. Winter, Dec 2026 – Feb 2027, is
+"2026 Winter". Terms are the same for every program. Every offering is in exactly one term, in the plan and in the
+catalog.
 
 ## Plan
 
-- Put the year in every term's name: "Spring" becomes "2026 Spring". Add a "2026" term to each 2026 Operations Plan
-  and put Merchandise in it, and move Adult Learn to Sail's runs into it.
+- `plan_terms.name` becomes optional and never holds the year; the year is the Financial Plan's. Each Operations Plan
+  has at most one term with no name, and each name once.
+- Add a year term (Jan 1 – Dec 31) to every Operations Plan that lacks one. Move Merchandise into it, and in 2026's
+  Financial Plans, Adult Learn to Sail's runs.
 - `plan_offerings.term_id` becomes required.
-- `plan_terms.term_id`: the catalog term it became, written back by Sync from plan to the term of that name in every
-  Financial Plan for the year.
-- Copying from another year moves the years in a term's name with its dates, and clears `term_id`.
-- The engine warns about a planned session that starts outside its term's dates. The year term never warns.
+- `plan_terms.term_id`: the catalog term it became, which Sync from plan writes back to the term with that name in
+  every Financial Plan for the year.
+- A copy from another year moves term dates by whole years, as now, and clears `term_id`.
+- The engine warns about a planned session that starts outside its offering's term, except in the year term.
 - The two frozen 2026 plans are turned back into drafts, changed, and frozen again. Their totals stay the same.
 
 ## Catalog
 
-- New `terms`: name (unique), first day, last day, `archived_at`.
+- New `terms`: year, optional name, first day, last day, `archived_at`. A catalog rule refuses two terms with the same
+  year and name.
 - `offerings.term_id`, required once backfilled.
 - Backfill: catalog terms from each year's plan in force, each offering's term from the plan offering that links to
-  it, and "2024" and "2025" terms for older offerings.
-- `sessions.clubspot_camp_id` stays: the camp a session is really sold in.
+  it, and year terms ("2024", "2025") for older offerings.
+- `sessions.clubspot_camp_id` doesn't change.
 
 ## Sync from plan
 
@@ -389,25 +331,22 @@ catalog. Terms are the same for every program.
 
 ## Names
 
-- An offering's full name: its term's name and its program's ("2026 Spring J Pod"), and the session where the program
-  has several in that term ("2026 Fall K Pod · Tuesdays & Wednesdays").
-- Labels leave out the year the page shows: "J Pod · Spring", "K Pod · Fall · Tuesdays & Wednesdays", "Guppies Sailing
-  · Week 3".
-- A Clubspot camp's full name: its term's name and its programs' group ("2026 Spring Doublehanded Race Team"), or its
-  program's name when it has one ("2026 Adult Learn to Sail"). A word the term already says isn't repeated ("2026
-  Summer Camps"). Sync to Clubspot
-  ([cyc-seattle/platform#453](https://github.com/cyc-seattle/platform/issues/453)) uses it, with one camp per term and group.
-- New program groups: Singlehanded Race Teams (Opti Race Team, ILCA Race Team, Regatta Support, Singlehanded Private
-  Lessons) and High-performance Programs (Performance Clinics, ILCA Advanced).
+- A full name is the term, the program, and the session where the program has more than one offering in that term:
+  "2026 Spring J Pod", "2026 Fall K Pod · Tuesdays & Wednesdays", "2026 Merchandise".
+- A label leaves out the year, and the term's name when it has none or holds all of the program's offerings that
+  year: "J Pod · Spring", "K Pod · Fall · Tuesdays & Wednesdays", "Guppies Sailing · Week 3".
 
 ## Sail Team
 
-- Plan reports group by term with no "No term" group, and the calendar uses the labels above.
+- Plan reports group by term, with no "No term" group, and the calendar uses the labels above.
 - Catalog → Offerings gets a Term column and Group by Term.
 - Sync from plan's review shows term changes first.
 
-## Not changing
+## Not in this work
 
-Bonuses by term work as now. The Performance Director's Fall bonus names "2026 Fall", which holds Boat charters'
-September.
+- How camps are named, and which offerings share one:
+  [cyc-seattle/platform#453](https://github.com/cyc-seattle/platform/issues/453).
+- Program groups and the website don't change.
+- Bonuses by term work as now. The Performance Director's Fall bonus holds Boat charters' September, which is in
+  "2026 Fall".
 ```
