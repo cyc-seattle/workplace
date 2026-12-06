@@ -107,7 +107,7 @@ The public website leaves Wix with the 2027 programs and prices. Its pages come 
 - 🚧 Catalog sessions, one to one with Clubspot's, and activity blocks in the catalog ([cyc-seattle/platform#430](https://github.com/cyc-seattle/platform/issues/430)).
 - ✅ Terms on every offering, in the plan and the catalog ("2026 Spring", or "2026" for the year) ([cyc-seattle/platform#457](https://github.com/cyc-seattle/platform/issues/457)).
 - 📋 Sync to Clubspot: the catalog's sessions and offerings written to Clubspot, after Sync from plan ([cyc-seattle/platform#453](https://github.com/cyc-seattle/platform/issues/453)).
-- 🚧 Directus stays up under ordinary load: bulk edits, syncs and publishes ([cyc-seattle/platform#426](https://github.com/cyc-seattle/platform/issues/426), P1).
+- ✅ Directus stays up under ordinary load: bulk edits, syncs and publishes ([cyc-seattle/platform#426](https://github.com/cyc-seattle/platform/issues/426)).
 - 🚧 The catalog's history from 2024: past programs, offerings and schedules, backfilled from Clubspot ([cyc-seattle/platform#413](https://github.com/cyc-seattle/platform/issues/413), P3).
 - 📋 How the programs are doing, and lists of households to contact ([cyc-seattle/sail-team#28](https://github.com/cyc-seattle/sail-team/issues/28)).
 - 📋 Newsletter on Listmonk and Amazon SES, in place of Mailchimp, by Dec 23 ([cyc-seattle/platform#180](https://github.com/cyc-seattle/platform/issues/180), P1).
