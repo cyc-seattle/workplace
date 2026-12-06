@@ -62,8 +62,9 @@ A catalog write still marks every draft, whatever its year, so one catalog edit 
 
 ### The rest
 
-- The website publish downloads about 125 images a run, once a day now, against 2,233 on 11-30. The publish
-  workflow has no `concurrency` group, so two dispatches close together still run side by side.
+- The website publish downloads about 125 images a run, once a day now, against 2,233 on 11-30. Publishes
+  already run one at a time: the org's `deploy.yml`, which `publish.yml` calls, holds one group per repo and
+  environment, with `queue: single`.
 - gsuite-sync still reads with `Promise.all`, but no 503 has come from a sync since 11-30.
 - Directus runs at about 200m CPU and 311Mi on one replica.
 
@@ -79,10 +80,8 @@ A catalog write still marks every draft, whatever its year, so one catalog edit 
    what's slow: likely reading only the catalog rows the draft uses, and marking only the drafts of the written
    row's year (the 2026-11-29 plan's step 5, not yet done). Aim for under 2 s. This changes how results are worked
    out, so it releases a new version.
-4. **Publish runs one at a time** (csc-website, small). A `concurrency` group with `cancel-in-progress` on
-   `publish.yml`.
-5. **Close #426** after a week of ordinary use with no Directus 503 alert, including a plan-editing session, both
-   syncs and a publish.
+4. **Publish runs one at a time**: already true, through the org's `deploy.yml`. Nothing to do.
+5. **Close #426** once 1–3 ship. If 503s come back, they get a new issue.
 
 Dropped from the 2026-11-29 plan unless the alert says otherwise: gentler syncs (step 7), more CPU (step 8) and a
 second replica with Redis (step 9). None of today's evidence points at them.
