@@ -59,6 +59,7 @@ The public website leaves Wix with the 2027 programs and prices. Its pages come 
 - ✅ Allocate for a full program and check capacity at max, with breakeven figures ([cyc-seattle/platform#250](https://github.com/cyc-seattle/platform/issues/250)). A block costs every coach and boat it's given ([cyc-seattle/platform#287](https://github.com/cyc-seattle/platform/issues/287)).
 - ✅ One plan model: a Financial Plan holds its plans, freezing is one-way, and notes are short ([cyc-seattle/platform#276](https://github.com/cyc-seattle/platform/issues/276)).
 - ✅ The plan list edits in place: Active dates, Freeze, and drafts and archived plans on toggles ([cyc-seattle/sail-team#102](https://github.com/cyc-seattle/sail-team/issues/102)).
+- 📋 Plans record the catalog revisions they were calculated from, and each figure explains how it's calculated ([cyc-seattle/platform#475](https://github.com/cyc-seattle/platform/issues/475), P2). Step 1 before the 2027 plans are frozen.
 - 📋 A draft's numbers are worked out again when a new engine deploys ([cyc-seattle/platform#284](https://github.com/cyc-seattle/platform/issues/284)).
 - ✅ Winter programs that cross the year sit whole in one plan ([cyc-seattle/platform#252](https://github.com/cyc-seattle/platform/issues/252)).
 - ✅ A P&L per term, and bonuses paid per term ([cyc-seattle/platform#255](https://github.com/cyc-seattle/platform/issues/255)).
