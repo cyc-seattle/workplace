@@ -50,6 +50,7 @@ The public website leaves Wix with the 2027 programs and prices. Its pages come 
 - 📋 Free-text rules and a planning agent that assigns staff and boats ([cyc-seattle/platform#149](https://github.com/cyc-seattle/platform/issues/149)).
 - ✅ Separate instructor and coach boat ratios, with coach boat warnings that name the time ([cyc-seattle/platform#471](https://github.com/cyc-seattle/platform/issues/471)).
 - ✅ Trip costs (airfare, lodging, miles, fees) as allocations on activities ([cyc-seattle/platform#477](https://github.com/cyc-seattle/platform/issues/477)).
+- 📋 How many sailors are on the water at once, as a cap or a share, for rotations and regattas ([cyc-seattle/platform#496](https://github.com/cyc-seattle/platform/issues/496), P2).
 - 📋 Say "participants", not "sailors", in fields, warnings and labels ([cyc-seattle/platform#495](https://github.com/cyc-seattle/platform/issues/495)).
 - 🚧 Edit a program area's assumptions in the app ([cyc-seattle/sail-team#119](https://github.com/cyc-seattle/sail-team/issues/119)).
 - 📋 A QuickBooks Online sync into `actuals`, the step before tracking against the plan ([cyc-seattle/platform#274](https://github.com/cyc-seattle/platform/issues/274)).
