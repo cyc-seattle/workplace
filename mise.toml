@@ -24,6 +24,9 @@ KUBECONFIG = "{{config_root}}/.kube/config"
 # One ADC login for every checkout (`mise run auth-adc`). The checkouts point ADC at their own
 # .gcloud/, which auth-adc links here, so their worktrees outside the workplace share it too.
 GOOGLE_APPLICATION_CREDENTIALS = "{{config_root}}/.gcloud/application_default_credentials.json"
+# Prod Directus for scripts: DIRECTUS_URL and the maintainer's DIRECTUS_TOKEN, outside the repo so
+# Orca worktrees of the workplace get them too.
+_.file = { path = "{{env.HOME}}/.config/cyc/directus.env", redact = true }
 
 [tasks.install]
 description = "Install the tools, and the GKE auth plugin kubectl runs"
