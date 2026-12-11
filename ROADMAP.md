@@ -52,6 +52,7 @@ The public website leaves Wix with the 2027 programs and prices. Its pages come 
 - ✅ Trip costs (airfare, lodging, miles, fees) as allocations on activities ([cyc-seattle/platform#477](https://github.com/cyc-seattle/platform/issues/477)).
 - 🚧 Each offering's hours on the water, for money per hour on the Offerings and Programs tables ([cyc-seattle/platform#506](https://github.com/cyc-seattle/platform/issues/506), P1).
 - 📋 How many sailors are on the water at once, as a cap or a share, for rotations and regattas ([cyc-seattle/platform#496](https://github.com/cyc-seattle/platform/issues/496), P2).
+- 📋 Say who provides each activity's boats: CSC, a charter, participants or a regatta host ([cyc-seattle/platform#532](https://github.com/cyc-seattle/platform/issues/532), P1).
 - 📋 Say "participants", not "sailors", in fields, warnings and labels ([cyc-seattle/platform#495](https://github.com/cyc-seattle/platform/issues/495)).
 - 🚧 Edit a program area's assumptions in the app ([cyc-seattle/sail-team#119](https://github.com/cyc-seattle/sail-team/issues/119)).
 - 📋 A QuickBooks Online sync into `actuals`, the step before tracking against the plan ([cyc-seattle/platform#274](https://github.com/cyc-seattle/platform/issues/274)).
