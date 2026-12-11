@@ -135,6 +135,18 @@ The public website leaves Wix with the 2027 programs and prices. Its pages come 
 - 📋 Links shown only to the people they're for, so role-only tools leave the account menu ([cyc-seattle/platform#272](https://github.com/cyc-seattle/platform/issues/272)).
 - 📋 More than one login for a person, such as a personal and a work email, each with the person's access ([cyc-seattle/platform#329](https://github.com/cyc-seattle/platform/issues/329), P2).
 
+### Protecting people's data
+
+- 🚧 Remove production data from the repos, retire old migrations, and guard against it ([cyc-seattle/platform#509](https://github.com/cyc-seattle/platform/issues/509), P0).
+- 📋 Remove leaked personal data from git history ([cyc-seattle/platform#525](https://github.com/cyc-seattle/platform/issues/525), P1).
+- 📋 An agent twin per person, through an agent-only MCP login ([cyc-seattle/platform#518](https://github.com/cyc-seattle/platform/issues/518), P1).
+- 📋 Label every schema field red, yellow or green, and derive policies from the labels ([cyc-seattle/platform#519](https://github.com/cyc-seattle/platform/issues/519), P2).
+- 📋 A private channel for changes to specific prod rows ([cyc-seattle/platform#520](https://github.com/cyc-seattle/platform/issues/520), P2).
+- 📋 A hash-based check that fails a PR adding a real red or yellow value ([cyc-seattle/platform#521](https://github.com/cyc-seattle/platform/issues/521), P2).
+- 📋 A fixture capture tool for tests with made-up data ([cyc-seattle/platform#522](https://github.com/cyc-seattle/platform/issues/522), P3).
+- 📋 Limit how long red and yellow data lives in logs, transcripts and dumps ([cyc-seattle/platform#523](https://github.com/cyc-seattle/platform/issues/523), P3).
+- 📋 A media-release flag, so the website uses only released photos ([cyc-seattle/platform#524](https://github.com/cyc-seattle/platform/issues/524), P3).
+
 ### Keeping it running
 
 - 📋 Backups outside Cloud SQL, a restore drill, and uptime checks ([cyc-seattle/platform#170](https://github.com/cyc-seattle/platform/issues/170), P1).
