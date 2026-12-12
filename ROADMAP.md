@@ -51,7 +51,7 @@ The public website leaves Wix with the 2027 programs and prices. Its pages come 
 - ✅ Separate instructor and coach boat ratios, with coach boat warnings that name the time ([cyc-seattle/platform#471](https://github.com/cyc-seattle/platform/issues/471)).
 - ✅ Trip costs (airfare, lodging, miles, fees) as allocations on activities ([cyc-seattle/platform#477](https://github.com/cyc-seattle/platform/issues/477)).
 - 🚧 Each offering's hours on the water, for money per hour on the Offerings and Programs tables ([cyc-seattle/platform#506](https://github.com/cyc-seattle/platform/issues/506), P1).
-- 📋 Boats are on the water in the middle of an activity, half the time off at each end: the engine's boat checks use it, and the plan calendar shows it ([cyc-seattle/platform#538](https://github.com/cyc-seattle/platform/issues/538), P1).
+- 📋 A start and end time on each boat and staff allocation, in place of on-water minutes, with money per hour on activity time and the times on the plan calendar ([cyc-seattle/platform#538](https://github.com/cyc-seattle/platform/issues/538), P1).
 - 📋 How many sailors are on the water at once, as a cap or a share, for rotations and regattas ([cyc-seattle/platform#496](https://github.com/cyc-seattle/platform/issues/496), P1).
 - 📋 Say who provides each activity's boats: CSC, a charter, participants or a regatta host ([cyc-seattle/platform#532](https://github.com/cyc-seattle/platform/issues/532), P1).
 - 📋 Say "participants", not "sailors", in fields, warnings and labels ([cyc-seattle/platform#495](https://github.com/cyc-seattle/platform/issues/495)).
