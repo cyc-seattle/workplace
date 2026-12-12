@@ -100,6 +100,7 @@ The public website leaves Wix with the 2027 programs and prices. Its pages come 
 
 - 📋 A register of CSC's boats, charters, damage, and storage, with each program charged for what it uses ([cyc-seattle/platform#126](https://github.com/cyc-seattle/platform/issues/126)).
 - 🚧 Edit lists in place in Sail Team, like a spreadsheet, with one Save ([cyc-seattle/sail-team#158](https://github.com/cyc-seattle/sail-team/issues/158), P2). ✅ Inventory's assets ([cyc-seattle/sail-team#159](https://github.com/cyc-seattle/sail-team/pull/159)).
+- 📋 Inventory: an editable model on every asset, and an assets table grouped by class or location ([cyc-seattle/sail-team#202](https://github.com/cyc-seattle/sail-team/issues/202)).
 
 ### Calendar and directory
 
