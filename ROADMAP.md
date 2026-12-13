@@ -48,6 +48,7 @@ The public website leaves Wix with the 2027 programs and prices. Its pages come 
 - ✅ Start next year's plan as a copy of this year's, for the agent to move the dates ([cyc-seattle/platform#369](https://github.com/cyc-seattle/platform/issues/369)).
 - 🚧 Planning as a set of easier reports ([cyc-seattle/sail-team#63](https://github.com/cyc-seattle/sail-team/issues/63)).
 - ✅ The planning overview links to the program pages, and both pages share the same reports ([cyc-seattle/sail-team#206](https://github.com/cyc-seattle/sail-team/issues/206)).
+- ✅ Revenue and expenses explains every line on hover, with sublines, the MTDC share shown once, and a Net | Bonus base view of the Performance Director's bonus ([cyc-seattle/platform#552](https://github.com/cyc-seattle/platform/issues/552), [cyc-seattle/sail-team#215](https://github.com/cyc-seattle/sail-team/issues/215)).
 - ✅ Edit offerings' fees, targets and capacity with the assumptions, not in the offerings table, and every page saves with one bar ([cyc-seattle/sail-team#207](https://github.com/cyc-seattle/sail-team/issues/207)).
 - 📋 Free-text rules and a planning agent that assigns staff and boats ([cyc-seattle/platform#149](https://github.com/cyc-seattle/platform/issues/149)).
 - ✅ Separate instructor and coach boat ratios, with coach boat warnings that name the time ([cyc-seattle/platform#471](https://github.com/cyc-seattle/platform/issues/471)).
