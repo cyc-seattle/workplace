@@ -54,7 +54,7 @@ The public website leaves Wix with the 2027 programs and prices. Its pages come 
 - ✅ Trip costs (airfare, lodging, miles, fees) as allocations on activities ([cyc-seattle/platform#477](https://github.com/cyc-seattle/platform/issues/477)).
 - 🚧 Each offering's hours on the water, for money per hour on the Offerings and Programs tables ([cyc-seattle/platform#506](https://github.com/cyc-seattle/platform/issues/506), P1).
 - ✅ On and off the water as times on the activity, money per hour on activity time, and a two-tone bar on the plan calendar ([cyc-seattle/platform#538](https://github.com/cyc-seattle/platform/issues/538)).
-- 📋 Frozen plans are never recalculated or unlocked, their inputs follow schema changes that keep their meaning, and an old plan is updated by re-planning it as a new version ([cyc-seattle/platform#540](https://github.com/cyc-seattle/platform/issues/540), P1).
+- ✅ Frozen plans are never recalculated or unlocked, their inputs follow schema changes that keep their meaning, and an old plan is updated by re-planning it as a new version ([cyc-seattle/platform#540](https://github.com/cyc-seattle/platform/issues/540)).
 - ✅ A block with no offerings charges a program area, for camp setup and other work with no camp to charge ([cyc-seattle/platform#542](https://github.com/cyc-seattle/platform/issues/542)).
 - ✅ Boats can be out without being on the water, for boats at anchor overnight ([cyc-seattle/platform#544](https://github.com/cyc-seattle/platform/issues/544)).
 - 📋 Save a checkpoint of a draft plan, and start a new draft from it to recover from a bad edit ([cyc-seattle/platform#547](https://github.com/cyc-seattle/platform/issues/547), P1).
