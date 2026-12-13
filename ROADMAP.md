@@ -48,7 +48,7 @@ The public website leaves Wix with the 2027 programs and prices. Its pages come 
 - ✅ Start next year's plan as a copy of this year's, for the agent to move the dates ([cyc-seattle/platform#369](https://github.com/cyc-seattle/platform/issues/369)).
 - 🚧 Planning as a set of easier reports ([cyc-seattle/sail-team#63](https://github.com/cyc-seattle/sail-team/issues/63)).
 - ✅ The planning overview links to the program pages, and both pages share the same reports ([cyc-seattle/sail-team#206](https://github.com/cyc-seattle/sail-team/issues/206)).
-- 📋 Edit offerings' fees, targets and capacity with the assumptions, not in the offerings table ([cyc-seattle/sail-team#207](https://github.com/cyc-seattle/sail-team/issues/207)).
+- 🚧 Edit offerings' fees, targets and capacity with the assumptions, not in the offerings table, and every page saves with one bar ([cyc-seattle/sail-team#207](https://github.com/cyc-seattle/sail-team/issues/207)). The program note column is last.
 - 📋 Free-text rules and a planning agent that assigns staff and boats ([cyc-seattle/platform#149](https://github.com/cyc-seattle/platform/issues/149)).
 - ✅ Separate instructor and coach boat ratios, with coach boat warnings that name the time ([cyc-seattle/platform#471](https://github.com/cyc-seattle/platform/issues/471)).
 - ✅ Trip costs (airfare, lodging, miles, fees) as allocations on activities ([cyc-seattle/platform#477](https://github.com/cyc-seattle/platform/issues/477)).
@@ -57,7 +57,7 @@ The public website leaves Wix with the 2027 programs and prices. Its pages come 
 - ✅ Frozen plans are never recalculated or unlocked, their inputs follow schema changes that keep their meaning, and an old plan is updated by re-planning it as a new version ([cyc-seattle/platform#540](https://github.com/cyc-seattle/platform/issues/540)).
 - ✅ A block with no offerings charges a program area, for camp setup and other work with no camp to charge ([cyc-seattle/platform#542](https://github.com/cyc-seattle/platform/issues/542)).
 - ✅ Boats can be out without being on the water, for boats at anchor overnight ([cyc-seattle/platform#544](https://github.com/cyc-seattle/platform/issues/544)).
-- 📋 Save a checkpoint of a draft plan, and start a new draft from it to recover from a bad edit ([cyc-seattle/platform#547](https://github.com/cyc-seattle/platform/issues/547), P1).
+- ✅ Save a checkpoint of a draft plan, and start a new draft from it to recover from a bad edit ([cyc-seattle/platform#547](https://github.com/cyc-seattle/platform/issues/547)).
 - 📋 How many sailors are on the water at once, as a cap or a share, for rotations and regattas ([cyc-seattle/platform#496](https://github.com/cyc-seattle/platform/issues/496), P1).
 - 📋 Say who provides each activity's boats: CSC, a charter, participants or a regatta host ([cyc-seattle/platform#532](https://github.com/cyc-seattle/platform/issues/532), P1).
 - 📋 Say "participants", not "sailors", in fields, warnings and labels ([cyc-seattle/platform#495](https://github.com/cyc-seattle/platform/issues/495)).
