@@ -55,6 +55,7 @@ The public website leaves Wix with the 2027 programs and prices. Its pages come 
 - 📋 Frozen plans are never recalculated or unlocked, their inputs follow schema changes that keep their meaning, and an old plan is updated by re-planning it as a new version ([cyc-seattle/platform#540](https://github.com/cyc-seattle/platform/issues/540), P1).
 - ✅ A block with no offerings charges a program area, for camp setup and other work with no camp to charge ([cyc-seattle/platform#542](https://github.com/cyc-seattle/platform/issues/542)).
 - ✅ Boats can be out without being on the water, for boats at anchor overnight ([cyc-seattle/platform#544](https://github.com/cyc-seattle/platform/issues/544)).
+- 📋 Save a checkpoint of a draft plan, and start a new draft from it to recover from a bad edit ([cyc-seattle/platform#547](https://github.com/cyc-seattle/platform/issues/547), P1).
 - 📋 How many sailors are on the water at once, as a cap or a share, for rotations and regattas ([cyc-seattle/platform#496](https://github.com/cyc-seattle/platform/issues/496), P1).
 - 📋 Say who provides each activity's boats: CSC, a charter, participants or a regatta host ([cyc-seattle/platform#532](https://github.com/cyc-seattle/platform/issues/532), P1).
 - 📋 Say "participants", not "sailors", in fields, warnings and labels ([cyc-seattle/platform#495](https://github.com/cyc-seattle/platform/issues/495)).
