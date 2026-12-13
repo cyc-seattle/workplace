@@ -47,6 +47,7 @@ The public website leaves Wix with the 2027 programs and prices. Its pages come 
 - 🚧 Build the 2027 plan with a planner's agent. This is the MVP's last step ([cyc-seattle/workplace#6](https://github.com/cyc-seattle/workplace/issues/6) step 13).
 - ✅ Start next year's plan as a copy of this year's, for the agent to move the dates ([cyc-seattle/platform#369](https://github.com/cyc-seattle/platform/issues/369)).
 - 🚧 Planning as a set of easier reports ([cyc-seattle/sail-team#63](https://github.com/cyc-seattle/sail-team/issues/63)).
+- 📋 The planning overview links to the program pages, and both pages share the same reports ([cyc-seattle/sail-team#206](https://github.com/cyc-seattle/sail-team/issues/206)).
 - 📋 Free-text rules and a planning agent that assigns staff and boats ([cyc-seattle/platform#149](https://github.com/cyc-seattle/platform/issues/149)).
 - ✅ Separate instructor and coach boat ratios, with coach boat warnings that name the time ([cyc-seattle/platform#471](https://github.com/cyc-seattle/platform/issues/471)).
 - ✅ Trip costs (airfare, lodging, miles, fees) as allocations on activities ([cyc-seattle/platform#477](https://github.com/cyc-seattle/platform/issues/477)).
